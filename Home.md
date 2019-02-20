@@ -146,14 +146,11 @@ Databases can be downloaded at:
 
 ## Supported platforms and hardware requirements
 
-HHsuite needs a 64 bit system to read files larger than 4 GB. HHsuite
-has been extensively tested on 64 bit Linux, in particular Arch Linux,
-Debian, Ubuntu, Scientific Linux (SL), and Red Hat. We have done limited
-testing under BSD, MAX OS X, and CygWin. We plan to offer a 64 bit
+HH-suite has been extensively tested on 64-bit Linux. We have done limited
+testing under BSD, macOS. We plan to offer a 64 bit
 Windows version compiled under MinGW in the future.
 
-HHsuite typically requires at least 4GB of main memory. Memory
-requirements can be estimated as follows:
+HH-suite typically requires at least 4GB of main memory. Memory requirements can be estimated as follows:
 
 \[\begin{split}
 \textrm{Memory req.} & = \textrm{query\_length} \times \textrm{max\_db\_seq\_length} \times \textrm{num\_threads} \times \textrm{(4 (SSE) or 8 (AVX2))} \textrm{B} \\
@@ -164,16 +161,12 @@ option `-cpu <int>`.
 Due to the high number of random file accesses by HHblits, it is
 important for good efficiency that the databases used by HHblits are
 placed in RAM disk or on a local solid state drive (SSD). See section
-[2.5](#efficiency) for details.
+[Efficiency](#efficiency) for details.
 
 ### Support for SSE2 instruction set
 
-HHblits needs to run on CPUs supporting at least the SSE2 (Streaming
-SIMD Extensions 2) instruction set. (See
-[Wikipedia](https://en.wikipedia.org/wiki/SSE2) for an explanation of SSE2.) Every
-64-bit CPU also supports SSE2. By default, the HHsuite binaries are
-compiled using the most evolved supported instruction set on the
-computer used for compiling.
+HHblits requires a CPU supporting at least the SSE2 (Streaming SIMD Extensions 2) instruction set.
+(See [Wikipedia](https://en.wikipedia.org/wiki/SSE2) for an explanation of SSE2.) Every 64-bit CPU also supports SSE2. By default, the HH-suite binaries are compiled using the most recent supported instruction set on the computer used for compiling.
 
 However, you may limit the used instruction set to SSE2 with the cmake
 compile flag `-DHAVE_SSE2=1` The precompiled standard binaries are
