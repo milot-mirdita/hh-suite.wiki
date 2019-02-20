@@ -109,10 +109,10 @@ the functions of domains in proteins by finding similarities to domains
 in the pdb70, Pfam or other databases.
 
 In addition to the command line package described here, the interactive
-web server at <http://hhpred.tuebingen.mpg.de>  run HHsearch and
+[web server](http://hhpred.tuebingen.mpg.de) runs HHsearch and
 HHblits. It offers extended functionality, such as Jalview applets for
 checking query and template alignments, histogram views of alignments,
-and building 3D models with MODELLER .
+and building 3D models with MODELLER.
 
 In the CASP9 competition (Critical Assessment of Techniques for Protein
 Structure Prediction) in 2010, a fully automated version of HHpred based
@@ -123,7 +123,7 @@ minutes instead of days like most other servers
 (<http://predictioncenter.org/casp9/groups_analysis.cgi?type=server&tbm=on>).
 
 Other popular programs for sensitive, iterative protein sequence
-searching are PSI-BLAST  and HMMER (<http://hmmer.org/>). Since they are
+searching are PSI-BLAST  and [HMMER](http://hmmer.org). Since they are
 based on profile-to-sequence and HMM-to-sequence comparison,
 respectively, they have the advantage over HHblits and HHsearch of being
 able to search raw sequence databases.
@@ -135,7 +135,7 @@ The HHsuite source code, executable RPM and DPKG packages for most Linux
 Perl/Python:
 
 ``` 
-  https://github.com/soedinglab/HHsuite
+  https://github.com/soedinglab/hh-suite
 ```
 
 Databases can be downloaded at:
@@ -170,7 +170,7 @@ placed in RAM disk or on a local solid state drive (SSD). See section
 
 HHblits needs to run on CPUs supporting at least the SSE2 (Streaming
 SIMD Extensions 2) instruction set. (See
-<https://en.wikipedia.org/wiki/SSE2> for an explanation of SSE2.) Every
+[Wikipedia](https://en.wikipedia.org/wiki/SSE2) for an explanation of SSE2.) Every
 64-bit CPU also supports SSE2. By default, the HHsuite binaries are
 compiled using the most evolved supported instruction set on the
 computer used for compiling.
@@ -180,8 +180,6 @@ compile flag `-DHAVE_SSE2=1` The precompiled standard binaries are
 compiled with this flag.
 
 ## Installation from source code
-
-<span>.  </span><span> =0em =0em =0em =0em</span>
 
 Download the sources from
 <https://github.com/soedinglab/hh-suite/releases>, for example
@@ -252,8 +250,6 @@ Enterprise Linux (RHEL) or CentOS we provide precompiled x86\_64
 packages for Version 6.x, which might also work on Version 5.x and other
 RPM based distros like SuSE.
 
-<span>.  </span><span> =0em =0em =0em =0em</span>
-
 Download and install:  
 
     $ cd <path>  # wherever you want to install HHsuite
@@ -294,11 +290,12 @@ To follow.
 ## HHsuite databases
 
 The following HHsuite databases, which can be searched by HHblits and
-HHsearch, can be downloaded at
-<http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs/>:
+HHsearch, can be downloaded at:
+
+http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
 
 ``` 
- 1 uniprot20    based on UniProt db from EBI/SIB/PIR, clustered to 20 % seq. identity
+ 1 Uniclust30   based on UniProt db from EBI/SIB/PIR, clustered to 30% seq. identity
  3 pdb70        representatives from PDB (70% max. sequence identity), updated weekly
  4 scop70       representatives from SCOP (70% max. sequence identity)
  5 pfamA        Pfam A database from Sanger Inst., http://www.sanger.ac.uk/Software/Pfam/
@@ -358,14 +355,13 @@ master sequence. As the sequences in this type of database do not cover
 the entire sequence space, they are not suited for iterative searches.
 See section [3.5](#building_dbs) for how to build your own databases.
 
-<span>**Note on efficiency**</span>: Always try to keep the HHsuite
+**Note on efficiency**: Always try to keep the HHsuite
 databases on a local SSD drive of the computer running HHblits/HHsearch,
 if possible. Otherwise file access times on your (shared) remote file
 server of local HD drive might limit the performance of
 HHblits/HHsearch. For explanations, see section [2.5](#efficiency).
 
 ## Running HHblits efficiently on a computer cluster
-
 When HHblits runs on many cores of a compute cluster and accesses the
 HHsuite database(s) via a central file system, hard disk random access
 times can quickly become limiting instead of the available compute
