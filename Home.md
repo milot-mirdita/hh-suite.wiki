@@ -8,7 +8,7 @@
 
 The HHsuite is an open-source software package for sensitive protein
 sequence searching based on the pairwise alignment of hidden Markov
-models (HMMs). It contains HHsearch \[1\] and HHblits \[2\] among other
+models (HMMs). It contains HHsearch [1] and HHblits [2] among other
 programs and utilities. HHsearch takes as input a multiple sequence
 alignment (MSA) or profile HMM and searches a database of HMMs
 (e.g. PDB, Pfam, or InterPro) for homologous proteins. HHsearch is
@@ -31,10 +31,10 @@ thousands.
 
 |       |                                                                                    |
 | :---- | :--------------------------------------------------------------------------------- |
-| \[1\] | Söding J. (2005)                                                                   |
+|  [1]  | Söding J. (2005)                                                                   |
 |       | Protein homology detection by HMM-HMM comparison.                                  |
 |       | <span>*Bioinformatics*</span> <span>**21**</span>, 951-960.                        |
-| \[2\] | Remmert M., Biegert A., Hauser A., and Söding J. (2011)                            |
+|  [2]  | Remmert M., Biegert A., Hauser A., and Söding J. (2011)                            |
 |       | HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignment. |
 |       | <span>*Nat. Methods*</span> <span>**9**</span>, 173-175.                           |
 
@@ -46,7 +46,7 @@ programs are HHsearch and HHblits. Both are based on the pairwise
 comparison of *profile hidden Markov models* (HMMs).
 
 Profile HMMs are a concise representation of *multiple sequence
-alignments* (MSAs) . Like sequence profiles, they contain for each
+alignments* (MSAs). Like sequence profiles, they contain for each
 position in the master sequence the probabilities to observe each of the
 20 amino acids in homologous proteins. The amino acid distributions for
 each column are extrapolated from the homologous sequences in the MSA by
@@ -152,11 +152,11 @@ Windows version compiled under MinGW in the future.
 
 HH-suite typically requires at least 4GB of main memory. Memory requirements can be estimated as follows:
 
-\[\begin{split}
-\textrm{Memory req.} & = \textrm{query\_length} \times \textrm{max\_db\_seq\_length} \times \textrm{num\_threads} \times \textrm{(4 (SSE) or 8 (AVX2))} \textrm{B} \\
- & + \textrm{query\_length} \times \textrm{max\_db\_seq\_length} \times \textrm{num\_threads} \times 8 \textrm{B} + 1 \textrm{GB} 
-\end{split}\] Here, num\_threads is the number of threads specified with
-option `-cpu <int>`.
+   Memory req. = query\_length * max\_db\_seq\_length * num\_threads * (4 (SSE) or 8 (AVX2)) byte
+                 + query\_length * max\_db\_seq\_length * num\_threads * 8 byte
+                 + 1 GB
+ 
+Here, num\_threads is the number of threads specified with option `-cpu <int>`.
 
 Due to the high number of random file accesses by HHblits, it is
 important for good efficiency that the databases used by HHblits are
