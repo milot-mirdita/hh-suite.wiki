@@ -374,7 +374,7 @@ To efficiently search with HHblits with millions of sequences in
 parallel on a compute cluster, we therefore recommend one of the first
 two options.
 
-1\. The ideal solution is to automatically load the needed HHsuite
+1. The ideal solution is to automatically load the needed HHsuite
 databases from the file system into the virtual <span>*RAM drive*</span>
 of each compute node upon boot-up. This requires enough memory in your
 computer. Software for RAM drives exist on all major operating systems.
@@ -382,14 +382,13 @@ On Linux from kernel 2.4 upwards, a RAM drive is installed by default at
 `/dev/shm`. When memory is low, this software can intelligently swap
 rarely used files to a hard drive.
 
-2\. Another good option is to hold the HHsuite databases on local solid
+2. Another good option is to hold the HHsuite databases on local solid
 state drive (SSD) of each of the cluster’s compute nodes that can accept
 HHsuite jobs. The local SSDs also remove the file access bottleneck, as
-SSDs have typical random access times below \(100 \mu s\). Reading the
-3000 files from SSD after prefiltering therefore will take below
-\(0.3 s\).
+SSDs have typical random access times below 100ms. Reading
+3000 files from a SSD after prefiltering thus should take below 0.3s.
 
-3\. Another good option might be to use a RAM disk (or SSD) on your file
+3. Another good option might be to use a RAM disk (or SSD) on your file
 server to hold the HHsuite databases. Then file access time is not
 problematic anymore, but you need to estimate if data throughput might
 get limiting. The four servers from our previous example would need to
@@ -455,8 +454,7 @@ detailed explanations.
 We will use the MSA `query.a3m` in the `data/` subdirectory of the
 HHsuite as an example query. To search for sequences in the
 `scop70_1.75` database that are homologous to the query sequence or MSA
-in `query.a3m`,
-    type
+in `query.a3m`, type
 
     $ hhsearch  -cpu 4 -i data/query.a3m -d dbs/scop70_1.75 -o data/query.hhr
 
@@ -479,10 +477,7 @@ the management of the threads costs negligible overhead, this option
 could be given by default through an alias definition of hhsearch and
 hhblits (see section [2.1](#installation)).
 
-![Benchmark of HHsearch and HHblits on a SCOP20
-dataset.](hhblits-hhsearch.png)
-
-<span id="fig:hhsearch_hhblits_bench" label="fig:hhsearch_hhblits_bench">\[fig:hhsearch\_hhblits\_bench\]</span>
+![Benchmark of HHsearch and HHblits on a SCOP20 dataset.](hhblits-hhsearch.png)
 
 The HHblits tool can be used in much the same way as HHsearch. It takes
 the same input data and produces a results file in the same format as
@@ -490,8 +485,7 @@ HHsearch. Most of the HHsearch options also work for HHblits, which has
 additional options associated with its extended functionality for
 iterative searches. Due to its fast prefilter, HHblits runs between 30
 and 3000 times faster than HHsearch at the cost of only a few percent
-lower sensitivity (Fig.
-[\[fig:hhsearch\_hhblits\_bench\]](#fig:hhsearch_hhblits_bench)).
+lower sensitivity.
 
 The same search as above is performed here using HHblits instead of
 HHsearch:
