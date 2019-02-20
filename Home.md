@@ -131,13 +131,13 @@ able to search raw sequence databases.
 The HH-suite source code for most Linux distributions and macOS, and its utility scripts written in Perl and Python can be found at:
 
 ``` 
-  https://github.com/soedinglab/hh-suite
+https://github.com/soedinglab/hh-suite
 ```
 
 Databases can be downloaded at:
 
 ``` 
-  http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs/
+http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs/
 ```
 
 ## Supported platforms and hardware requirements
@@ -197,15 +197,19 @@ export HHLIB="${INSTALL_BASE_DIR}"
 ```
 Put the location of your HH-suite binaries and scripts into your `PATH`:
 
-    $ export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
+export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
 
 To avoid typing these commands every time you open a new shell, you may
 add the following lines to the `.bashrc` or
 equivalent file in your home directory that is executed every time a
 shell is started:
 
-    export HHLIB="/usr/local/hh-suite"
-    PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
+export HHLIB="/usr/local/hh-suite"
+PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
 
 ## Package installation
 
@@ -217,9 +221,11 @@ packages:
 
 Download and install:  
 
-    $ cd <path> # wherever you want to install HHsuite
-    $ wget https://github.com/soedinglab/hh-suite/releases/.../hhsuite-3.0-beta.1-Linux.rpm
-    $ rpm -hvU hhsuite-3.0-beta.1-Linux.rpm
+```
+cd <path> # wherever you want to install HHsuite
+wget https://github.com/soedinglab/hh-suite/releases/.../hhsuite-3.0-beta.1-Linux.rpm
+rpm -hvU hhsuite-3.0-beta.1-Linux.rpm
+```
 
 Set paths: To allow the HHsuite perl scripts to find the binaries, set
 the HHLIB variable to your hh directory and put the location of your
@@ -233,34 +239,37 @@ add the following lines to the `.bashrc`, `.kshrc`, `.cshrc` or
 equivalent file in your home directory that is executed every time a
 shell is started:
 
-    export HHLIB="<path>/hhsuite-<version>"
-    PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
+export HHLIB="<path>/hhsuite-<version>"
+PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
 
-The last line defines a default database for
-hhblits.
+The last line defines a default database for hhblits.
 
 ## HH-suite databases
 
 The following HH-suite databases, which can be searched by HHblits and HHsearch, can be downloaded at:
 
-http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
-
-``` 
- 1 Uniclust30   Based on UniProt KB, clustered to 30% seq. identity
- 3 PDB70        representatives from PDB (70% max. sequence identity), updated weekly
- 4 scop70       representatives from SCOP (70% max. sequence identity)
- 5 PfamA        [Pfam A](https://pfam.xfam.org) database
 ```
+http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
+```
+
+ * Uniclust30: Based on UniProt KB, clustered to 30% seq. identity
+ * PDB70: Representatives from PDB (70% max. sequence identity), updated weekly
+ * scop70: Representatives from SCOP (70% max. sequence identity)
+ * PfamA: [Pfam A](https://pfam.xfam.org) database
 
 The databases consist of usually to following six files, which all start with the
 name of the database, followed by different extensions:
 
-    <dbname>_cs219.ffdata   packed file with column-state sequences for prefiltering
-    <dbname>_cs219.ffindex  index file for packed column-state sequence file
-    <dbname>_a3m.ffdata     packed file with MSAs in A3M format
-    <dbname>_a3m.ffindex    index file for packed A3M file
-    <dbname>_hhm.ffdata     packed file with HHM-formatted HMMs
-    <dbname>_hhm.ffindex    index file for packed HHM file
+```
+<dbname>_cs219.ffdata   packed file with column-state sequences for prefiltering
+<dbname>_cs219.ffindex  index file for packed column-state sequence file
+<dbname>_a3m.ffdata     packed file with MSAs in A3M format
+<dbname>_a3m.ffindex    index file for packed A3M file
+<dbname>_hhm.ffdata     packed file with HHM-formatted HMMs
+<dbname>_hhm.ffindex    index file for packed HHM file
+```
 
 The packed files `<dbname>_cs219.ffdata`, `<dbname>_hhm.ffdata` and
 `<dbname>_a3m.ffdata` contain simply the concatenated A3M MSAs and HHMs,
@@ -273,10 +282,12 @@ files.
 
 To get started, download the Uniclust30 database. For example:
 
-    $ cd ~/programs/hh  % change to HHsuite directory
-    $ mkdir databases; cd databases
-    $ wget http://wwwuer.gwdg.de/~compbiol/uniclust/2018_08/uniclust30_2018_08_hhsuite.tar.gz
-    $ tar xzvf uniclust30_2018_08_hhsuite.tar.gz
+```
+cd ~/programs/hh  % change to HHsuite directory
+mkdir databases; cd databases
+wget http://wwwuer.gwdg.de/~compbiol/uniclust/2018_08/uniclust30_2018_08_hhsuite.tar.gz
+tar xzvf uniclust30_2018_08_hhsuite.tar.gz
+```
 
 Note that, in order to generate multiple sequence alignments (MSAs) by
 *iterative* sequence searching using HHblits, you need to search the
@@ -358,9 +369,12 @@ server to hold the HHsuite databases. Then file access time is not
 problematic anymore, but you need to estimate if data throughput might
 get limiting. The four servers from our previous example would need to
 read data at a rate:
+
 ```
-transfer rate = 4 nodes * 32 CPU cores * 3000 files * 5kB (av. file size) / 60s = 256MB/s
+transfer rate = 4 nodes * 32 CPU cores * 3000 files * 5kB (av. file size) / 60s 
+              = 256MB/s
 ```
+
 If you have 16 instead of 4 compute servers or if data transfer from the
 file server has to be shared with many other compute servers, the
 network transfer may be limiting the performance.
@@ -421,7 +435,9 @@ HHsuite as an example query. To search for sequences in the
 `scop70_1.75` database that are homologous to the query sequence or MSA
 in `query.a3m`, type
 
-    $ hhsearch  -cpu 4 -i data/query.a3m -d dbs/scop70_1.75 -o data/query.hhr
+```
+hhsearch -cpu 4 -i data/query.a3m -d databases/scop70_1.75 -o data/query.hhr
+```
 
 (The database `scop70_1.75` can be obtained from our [FTP](http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs).
 If the input file is an MSA or a single sequence, HHsearch calculates an
@@ -454,7 +470,9 @@ lower sensitivity.
 The same search as above is performed here using HHblits instead of
 HHsearch:
 
-    $ hhblits -cpu 4 -i data/query.a3m -d dbs/scop70_1.75 -o data/query.hhr -n 1
+```
+hhblits -cpu 4 -i data/query.a3m -d databases/scop70_1.75 -o data/query.hhr -n 1
+```
 
 HHblits first scans the column state sequences in
 `scop70_1.75_cs219.ffdata` with its fast prefilter. HMMs whose column
@@ -474,7 +492,9 @@ the Uniclust30. The option `-oa3m <msa_file>` tells HHblits to
 generate an output MSA from the significant hits, `-n 1` specifies a
 single search iteration.
 
-    $ hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 1
+```
+hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 1
+```
 
 At the end of the search, HHblits reads from the packed database file
 containing the MSAs the sequences belonging to HMMs with E-value below
@@ -488,12 +508,16 @@ the previous search contains more information than the single sequence
 in `query.seq`, searching with this MSA will probably result in many
 more homologous database matches.
 
-    $ hhblits -cpu 4 -i query.a3m -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 1
+```
+hhblits -cpu 4 -i query.a3m -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 1
+```
 
 Instead, we could directly perform two search iterations starting from
 `query.seq`:
 
-    $ hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 2 
+```
+hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 2 
+```
 
 See section [2 vs 1+1]](#2_vs_1+1) for an explanation why the
 results can be slightly different.
@@ -545,15 +569,19 @@ misaligned to the human eye. Use the `reformat.pl` script to reformat
 `query.a3m` to other formats, e.g. for reformatting the MSA to Clustal
 and FASTA format, type
 
-    $ reformat.pl a3m clu query.a3m query.clu
-    $ reformat.pl a3m fas query.a3m query.fas
+```
+reformat.pl a3m clu query.a3m query.clu
+reformat.pl a3m fas query.a3m query.fas
+```
 
 Next, to add secondary structure information to the MSA we call the
 script `addss.pl`. For `addss.pl` to work, you have to make sure that
 the paths to BLAST and PSIPRED in the file `$HHLIB/scripts/HHPaths.pm`
 are correctly filled in. Then type
 
-    $ addss.pl query.a3m
+```
+addss.pl query.a3m
+```
 
 When the sequence has a SCOP or PDB identifier as first word in its
 name, the script tries to add the DSSP states as well. Open the
@@ -641,7 +669,9 @@ we obtain a MSA in a3m format which contains several sequences that are
 similar to TvLDH. Now we can use the `query.a3m` and search the PDB70
 database for similar protein structures.
 
-    $ hhblits -i query.a3m -o results.hhr -d pdb70 -cpu 4 -n 1
+```
+hhblits -i query.a3m -o results.hhr -d databases/pdb70 -cpu 4 -n 1
+```
 
 Note that we now output a hhr file `results.hhr` instead of an a3m file.
 Before we convert the search results to a format that is readable by
@@ -676,15 +706,19 @@ basis for our comparative model. In order to build the model we first
 have to obtain the template structure(s). We can get 7MDH by typing the
 following commands
 
-    $ mkdir templates
-    $ cd templates
-    $ wget http://files.rcsb.org/download/7MDH.cif 
-    $ cd ..
+```
+mkdir templates
+cd templates
+wget http://files.rcsb.org/download/7MDH.cif 
+cd ..
+```
 
 To convert our search results `results.hhr` into an alignment that is
 readable by MODELLER we use `hhmakemodel.py`.
 
-    $ python3 hhmakemodel.py results.hhr templates/ TvLDH.pir ./ -m 1
+```
+python3 hhmakemodel.py results.hhr templates/ TvLDH.pir ./ -m 1
+```
 
 This script takes four positional arguments: the results file in hhr
 format, the path to the folder containing all templates in cif format,
@@ -721,7 +755,9 @@ The recommended procedure to visually check an MSA is the following. We
 first reduce the MSA to a small set of sequences that could still fit
 into a single window of an alignment viewer:
 
-    $ hhfilter -i query.a3m -o query.fil.a3m -diff 30
+```
+hhfilter -i query.a3m -o query.fil.a3m -diff 30
+```
 
 The option `-diff` causes hhfilter to select a representative set of at
 least 30 sequences that best represent the full diversity of the MSA.
@@ -733,7 +769,9 @@ Next, we remove all inserts (option `-r`) with respect to the first,
 master sequence in the MSA. The resulting MSA is sometimes called a
 master-slave alignment:
 
-    $ reformat.pl -r query.fil.a3m query.fil.fas
+```
+reformat.pl -r query.fil.a3m query.fil.fas
+```
 
 This alignment is now very easy to inspect for problematic regions in
 any viewer that allows to color the residues according to their
@@ -755,11 +793,11 @@ every sequence in the set.
 First of all we split the concatenated fasta file to an ffindex with
 `ffindex_from_fasta`.
 
-    $ ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas> 
+```
+ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas> 
+```
 
-Now, to build an MSA with HHblits for each sequence in
-`<db>_fas.ff{data,index}`,
-    run  
+Now, to build an MSA with HHblits for each sequence in `<db>_fas.ff{data,index}`, run  
 
     $ mpirun -np <number_threads> ffindex_apply_mpi <db>_fas.ff{data,index} \\
         -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- 
@@ -957,7 +995,7 @@ is the first software to employ HMM-HMM comparison and HHblits is the
 first profile-profile comparison method that is fast enough to do
 iterative searches to build MSAs.
 
-## When can the HHsuite be useful for me?
+## When can the HH-suite be useful for me?
 
 Sequence search methods such as BLAST, FASTA, or PSI-BLAST are of prime
 importance for biological research because functional information of a
@@ -973,11 +1011,11 @@ using HHsearch or HHblits, e.g. by searching the PDB or domain databases
 such as Pfam. If the relationship is so remote that no common function
 can be assumed, one can often still derive hypotheses about possible
 mechanisms, active site positions and residues, or the class of
-substrate bound . When a homologous protein with known structure can be
+substrate bound. When a homologous protein with known structure can be
 identified, its stucture can be used as a template to model the 3D
 structure of the protein of interest , since even protein domains that
 shared a common ancestor some 3 billion years ago mostly have similar 3D
-structures . The 3D model may then help to generate hypotheses to guide
+structures. The 3D model may then help to generate hypotheses to guide
 experiments.
 
 ## What does homology mean and why is it important?
@@ -988,12 +1026,12 @@ protein fragments) have similar structure because structures diverge
 much more slowly than their sequences . Depending on the degree of
 divergence between the sequences, the proteins may also have similar
 cellular functions, ligands, protein interaction partners, or enzymatic
-mechanisms . On the contrary, proteins that have a similar structure by
+mechanisms. On the contrary, proteins that have a similar structure by
 convergence (i.e., by chance) are said to be analogous. They don’t
 generally share similar functions or biochemical mechanisms and are
 therefore much less helpful for making inferences. HHsearch and HHblits
 are tools for homology detection and as such do not normally detect
-analogous relationships .
+analogous relationships.
 
 ## How can I verify if a database match is homologous?
 
