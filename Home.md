@@ -153,9 +153,10 @@ Windows version compiled under MinGW in the future.
 HH-suite typically requires at least 4GB of main memory. Memory requirements can be estimated as follows:
 
 ```
-Memory req. = query\_length * max\_db\_seq\_length * num\_threads * (4 (SSE) or 8 (AVX2)) byte
-              + query\_length * max\_db\_seq\_length * num\_threads * 8 byte
-              + 1 GB
+Memory req.
+  = query_length * max_db_seq_length * num_threads * (4 (SSE2) or 8 (AVX2)) byte
+    + query_length * max_db_seq_length * num_threads * 8 byte
+    + 1 GB
 ```
  
 Here, num\_threads is the number of threads specified with option `-cpu <int>`.
