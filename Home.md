@@ -1,11 +1,7 @@
-<span>**HHsuite for sensitive protein sequence  
-searching based on HMM-HMM alignment**</span>  
-<span>**User Guide**</span>
+# HH-suite for sensitive protein sequence searching based on HMM-HMM alignment
+## User Guide
 
-Version 3.0.0, March 2015  
-<span>©Johannes Söding, Markus Meier, Martin Steinegger, Michael
-Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas
-Biegert</span>  
+© Johannes Söding, Markus Meier, Martin Steinegger, Michael Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas Biegert
  
 
 <span>**Summary**</span>
@@ -80,10 +76,10 @@ corresponding profile HMMs instead of single sequences. The HHsuite
 database uniprot20 is generated regularly by clustering the UniProt
 database  from EBI/SIB/PIR and the nonredundant (nr) database from the
 NCBI into groups of similar sequences alignable over at least 80 % of
-their length and down to \(\sim 20 \%\) pairwise sequence identity. This
+their length and down to ∼20% pairwise sequence identity. This
 database can be downloaded together with HHblits. HHblits uses the
 HMM-HMM alignment algorithms in HHsearch, but it employs a fast
-prefilter (based partly on code from Michael Farrar, ) that reduces the
+prefilter (based partly on code from Michael Farrar) that reduces the
 number of database HMMs for which to perform the slow HMM-HMM comparison
 from tens of millions to a few thousands. At the same time, the
 prefilter is sensitive enough to reduce the sensitivity of HHblits only
@@ -379,7 +375,7 @@ database with HHblits on four compute nodes with 32 CPU cores each. You
 let each job run on a single core, which is the most efficient way when
 processing many jobs. Each HHblits iteration through uniprot20 on a
 modern 3GHz Intel/AMD core takes around, say, 60s on average. After each
-search iteration, HHblits needs to read around \(3000\) a3m or hhm files
+search iteration, HHblits needs to read around (3000) a3m or hhm files
 on disk that passed the prefilter. The total number of expected file
 accesses per second is therefore
 \[\textrm{number of file accesses} = 4 \textrm{(nodes)} \times 32 \textrm{(cores)} \times 3000 \textrm{(files)} / 60s = 6400/s\]
