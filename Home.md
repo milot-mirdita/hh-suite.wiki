@@ -886,30 +886,27 @@ If you wish to exhaustively search the PDB, skip the following steps and
 continue with the instructions described in Section
 [3.5](#building_dbs). However, to increase the speed of database
 searches, e.g. on systems with limited resources, you can reduce the
-number of sequences by clustering them with MMSeqs and selecting
+number of sequences by clustering them with MMseqs2 and selecting
 representative sequences with `pdbfilter.py`. To cluster the sequences
 of `pdb100.fas` at a sequence identity of `X` and a coverage of `Y` run
-MMSeqs using these options.
+MMseqs2 using these options.
 
     $ mmseqs createdb pdb100.fas <clu_dir>/pdb100
-    $ mmseqs clusteringworkflow <clu_dir>/pdb100 <clu_dir>/pdbXX_clu 
-    /tmp/clustering -c Y --min-seq-id X
-    $ mmseqs createtsv <clu_dir>/pdb100 <clu_dir>/pdb100 <clu_dir>/pdbXX_clu 
-    <clu_dir>/pdbXX_clu.tsv
+    $ mmseqs cluster <clu_dir>/pdb100 <clu_dir>/pdbXX_clu /tmp/clustering -c Y --min-seq-id X
+    $ mmseqs createtsv <clu_dir>/pdb100 <clu_dir>/pdb100 <clu_dir>/pdbXX_clu <clu_dir>/pdbXX_clu.tsv
 
-MMSeqs yields tab separated file `pdbXX_clu.tsv` which contains cluster
+MMseqs2 yields a tab separated file `pdbXX_clu.tsv` which contains cluster
 assignments for all sequences. Representative sequences are selected by
 `pdbfilter.py` which chooses up to three sequences for each cluster by
 identifying the ones having either the highest resolution
-`A`, the largest R-free value or the largest
-"completeness".
+`A`, the largest R-free value or the largest "completeness".
 
     $ python3 pdbfilter.py pdb100.fas pdbXX_clu.tsv pdb_filter.dat pdbXX.fas 
     -i pdb70_to_include.dat -r pdb70_to_remove.dat
 
 `pdbfilter.py` takes the original fasta file (`pdb100.fas`) and the
 annotation file `pdb_filter.dat` which both were created by
-`cif2fasta.py`, and the cluster assignments from MMSeqs
+`cif2fasta.py`, and the cluster assignments from MMseqs2
 (`pdb70_clu.tsv`) as input and outputs the final `pdbXX.fas`. Use this
 fasta file to complete the creation of your database (see Section
 [3.5](#building_dbs)).
@@ -2765,7 +2762,7 @@ An example of the usage of `cif2fasta.py` is provided in Section
       -l INT      Remove chains with a length < X (default = 30).
       -v INT      Verbose Mode (quiet = 0, full verbosity = 2).
 
-## pdbfilter.py – Filter sequences from the PDB (requires MMSeqs)
+## pdbfilter.py – Filter sequences from the PDB (requires MMseqs2)
 
 An example of the usage of `pdbfilter.py` is provided in Section
 [3.5](#building_dbs). Note that the annotations file which is required
@@ -2774,7 +2771,7 @@ to select the proper PDB is created by `cif2fasta.py` using the -p
 
     usage: pdbfilter.py [-h] [-i FILE] [-r FILE] [-v] FILE FILE FILE FILE
     
-    pdbfilter.py selects from sequence clusters (determined by MMSeqs) the
+    pdbfilter.py selects from sequence clusters (determined by MMseqs2) the
     sequences which have the best resolution, R-free factor and/or completness and
     writes them to a fasta file.
     
