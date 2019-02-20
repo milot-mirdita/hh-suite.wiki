@@ -1,10 +1,10 @@
-# HH-suite for sensitive protein sequence searching based on HMM-HMM alignment
+# HH-suite3 for sensitive protein sequence searching based on HMM-HMM alignment
 ## User Guide
 
-© Johannes Söding, Markus Meier, Martin Steinegger, Michael Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas Biegert
+© Johannes Söding, Markus Meier, Martin Steinegger, Milot Mirdita, Michael Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas Biegert
  
 
-<span>**Summary**</span>
+**Summary**
 
 The HHsuite is an open-source software package for sensitive protein
 sequence searching based on the pairwise alignment of hidden Markov
@@ -27,7 +27,7 @@ HMM-HMM alignment algorithms as HHsearch, but it employs a fast
 prefilter that reduces the number of database HMMs for which to perform
 the slow HMM-HMM comparison from tens of millions to a few
 thousands.  
-<span>**References:**</span>
+**References:**
 
 |       |                                                                                    |
 | :---- | :--------------------------------------------------------------------------------- |
@@ -275,21 +275,9 @@ shell is started:
 The last line defines a default database for
 hhblits.
 
-### Installation under x86 64bit Linux with the Debian package manager DPKG
+## HH-suite databases
 
-To follow.
-
-### Installation under x86 64bit Max OS X
-
-To follow.
-
-### Installation under x86 64bit BSD Unix
-
-To follow.
-
-## HHsuite databases
-
-The following HHsuite databases, which can be searched by HHblits and
+The following HH-suite databases, which can be searched by HHblits and
 HHsearch, can be downloaded at:
 
 http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
@@ -330,11 +318,11 @@ To get started, download the uniprot20 database files. For example:
 
 Note that, in order to generate multiple sequence alignments (MSAs) by
 *iterative* sequence searching using HHblits, you need to search the
-uniprot20, since since only this databases cover essentially all of the
-sequence universe. The pdb70, pfamA, and pdb70 are not appropriate to
+Uniclust30, since this databases covers essentially the largest part of the known
+sequence universe. The PDB70, PfamA, and SCOP are not appropriate to
 build MSAs by iterative searches.
 
-Uniprot20 is obtained by clustering UniProt  database from NCBI.
+Uniclust30 is obtained by clustering the UniProt Protein database.
 Clusters contain sequences that need to be almost full-length (80%)
 alignable and typically have pairwise sequence identities down to
 20%-30%. The clustering is done by mmseqs (to be published), a very fast
