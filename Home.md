@@ -29,15 +29,15 @@ the slow HMM-HMM comparison from tens of millions to a few
 thousands.  
 **References:**
 
-[1] Remmert M., Biegert A., Hauser A., and Söding J. (2011)
+[1] Remmert M, Biegert A, Hauser A, and Söding J (2011)
 HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignment.
 *Nat. Methods* **9**, 173-175. [doi: 10.1038/nmeth.1818](https://doi.org/10.1038/nmeth.1818)
 
-[2] Angermüller C., Biegert A., Söding J. (2014)
+[2] Angermüller C, Biegert A, Söding J (2014)
 Discriminative modelling of context-specific amino acid substitution probabilities.
 *Bioinformatics* **28** (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
 
-[3] Söding J. (2005) 
+[3] Söding J (2005) 
 Protein homology detection by HMM-HMM comparison.
 *Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
 
