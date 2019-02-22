@@ -35,7 +35,7 @@ HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignmen
 
 [2] Angermüller C., Biegert A., Söding J. (2014) 
 Discriminative modelling of context-specific amino acid substitution probabilities
-//Bioinformatics// *28* (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
+*Bioinformatics* **28** (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
 
 [3] Söding J. (2005) 
 Protein homology detection by HMM-HMM comparison.     
