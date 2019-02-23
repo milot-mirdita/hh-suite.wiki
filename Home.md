@@ -585,11 +585,9 @@ results in shorter but very precise alignments. The default value of
 `-mact` in HHblits is 0.35.
 
 To avoid unnecessarily large and diverse MSAs, HHblits stops iterating
-when the diversity of the query MSA – measured as number of effective
-sequences, see [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated) – grows passed a threshold of
-10.0. This threshold can be modified with the `--neffmax <float>`
-option. See [HHsearch/HHblits model format (hhm-format)](#hhsearchhhblits-model-format-hhm-format) for a description of how the
-number of effective sequences is calculated in HH-suite.
+when the diversity of the query MSA – measured as [number of effective
+sequences (N_eff)](#how-is-the-msa-diversity-neff-calculated) – grows past a threshold of `10.0`. This threshold can be modified with the `--neffmax <float>`
+option. See [HHsearch/HHblits model format](#hhsearchhhblits-model-format-hhm-format) for a description of how the number of effective sequences is calculated in HH-suite.
 
 To avoid that the final MSAs grows unnecessarily large, by default, the
 database MSAs that are going to be merged with the query MSA into the
@@ -608,7 +606,7 @@ allowing you to omit gaps aligned to insert columns. The A3M format
 therefore uses much less space for large alignments than FASTA but looks
 misaligned to the human eye. Use the `reformat.pl` script to reformat
 `query.a3m` to other formats, e.g. for reformatting the MSA to Clustal
-and FASTA format, type
+and FASTA format, type:
 
 ```
 reformat.pl a3m clu query.a3m query.clu
@@ -618,7 +616,7 @@ reformat.pl a3m fas query.a3m query.fas
 Next, to add secondary structure information to the MSA we call the
 script `addss.pl`. For `addss.pl` to work, you have to make sure that
 the paths to BLAST and PSIPRED in the file `$HHLIB/scripts/HHPaths.pm`
-are correctly filled in. Then type
+are correctly filled in:
 
 ```
 addss.pl query.a3m
@@ -627,10 +625,14 @@ addss.pl query.a3m
 When the sequence has a SCOP or PDB identifier as first word in its
 name, the script tries to add the DSSP states as well. Open the
 `query.a3m` file and check out the two lines that have been added to the
-MSA. Now you can generate a hidden Markov model (HMM) from this MSA:
+MSA.
+
+❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step.
+
+Now you can generate a hidden Markov model (HMM) from this MSA:
 
 ```
-hhmake -i query.a3m
+hhmake -i query.a3m -o query.hhm
 ```
 
 The default output file is `query.hhm`. By default, the option `-M
