@@ -2,7 +2,6 @@
 ## User Guide
 
 © Johannes Söding, Markus Meier, Martin Steinegger, Milot Mirdita, Michael Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas Biegert
- 
 
 **Summary**
 
@@ -25,8 +24,8 @@ iteration. Compared to PSI-BLAST, HHblits is faster, up to twice as
 sensitive and produces more accurate alignments. HHblits uses the same
 HMM-HMM alignment algorithms as HHsearch, but it employs a fast
 prefilter that reduces the number of database HMMs for which to perform
-the slow HMM-HMM comparison from tens of millions to a few
-thousands.  
+the slow HMM-HMM comparison from tens of millions to a few thousands.  
+
 **References:**
 
 [1] Remmert M, Biegert A, Hauser A, and Söding J (2011)
@@ -40,65 +39,6 @@ Discriminative modelling of context-specific amino acid substitution probabiliti
 [3] Söding J (2005) 
 Protein homology detection by HMM-HMM comparison.
 *Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
-
-Table of Contents
-=================
-   * [Introduction](#introduction)
-   * [Installation of the HHsuite and its databases](#installation-of-the-hhsuite-and-its-databases)
-      * [Supported platforms and hardware requirements](#supported-platforms-and-hardware-requirements)
-         * [Support for SSE2 instruction set](#support-for-sse2-instruction-set)
-      * [Installation from source code](#installation-from-source-code)
-      * [Package installation](#package-installation)
-      * [HH-suite databases](#hh-suite-databases)
-      * [Running HHblits efficiently on a computer cluster](#running-hhblits-efficiently-on-a-computer-cluster)
-   * [Brief tutorial to HHsuite tools](#brief-tutorial-to-hhsuite-tools)
-      * [Overview of programs](#overview-of-programs)
-      * [Searching databases of HMMs using HHsearch and HHblits](#searching-databases-of-hmms-using-hhsearch-and-hhblits)
-      * [Generating a multiple sequence alignment using HHblits](#generating-a-multiple-sequence-alignment-using-hhblits)
-      * [Example: Comparative protein structure modeling using HHblits and MODELLER](#example-comparative-protein-structure-modeling-using-hhblits-and-modeller)
-      * [Visually checking an MSA for corrupted regions](#visually-checking-an-msa-for-corrupted-regions)
-      * [Building customized databases](#building-customized-databases)
-      * [Example: Building a database from the PDB](#example-building-a-database-from-the-pdb)
-      * [Modifying or extending existing databases](#modifying-or-extending-existing-databases)
-   * [Frequently asked questions](#frequently-asked-questions)
-      * [How do I report a bug?](#how-do-i-report-a-bug)
-      * [What are HMM-HMM comparisons and why are they so powerful?](#what-are-hmm-hmm-comparisons-and-why-are-they-so-powerful)
-      * [When can the HH-suite be useful for me?](#when-can-the-hh-suite-be-useful-for-me)
-      * [What does homology mean and why is it important?](#what-does-homology-mean-and-why-is-it-important)
-      * [How can I verify if a database match is homologous?](#how-can-i-verify-if-a-database-match-is-homologous)
-      * [What does the maximum accuracy alignment algorithm do?](#what-does-the-maximum-accuracy-alignment-algorithm-do)
-      * [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated)
-      * [On how to use HHsuite tools](#on-how-to-use-hhsuite-tools)
-      * [About HHsuite databases](#about-hhsuite-databases)
-      * [About unexpected HH-suite behavior and troubleshooting](#about-unexpected-hh-suite-behavior-and-troubleshooting)
-   * [HHsearch/HHblits output: hit list and pairwise alignments](#hhsearchhhblits-output-hit-list-and-pairwise-alignments)
-      * [Summary hit list](#summary-hit-list)
-      * [HMM-HMM pairwise alignments](#hmm-hmm-pairwise-alignments)
-   * [File formats](#file-formats)
-      * [Multiple sequence alignment formats](#multiple-sequence-alignment-formats)
-         * [Example for aligned FASTA format:](#example-for-aligned-fasta-format)
-         * [The same alignment in A2M format looks like this:](#the-same-alignment-in-a2m-format-looks-like-this)
-         * [The same alignment in A3M:](#the-same-alignment-in-a3m)
-         * [Secondary structure information in A3M/A2M or FASTA MSAs for HHsearch/HHblits](#secondary-structure-information-in-a3ma2m-or-fasta-msas-for-hhsearchhhblits)
-         * [Name lines in alignments](#name-lines-in-alignments)
-      * [HHsearch/HHblits model format (hhm-format)](#hhsearchhhblits-model-format-hhm-format)
-   * [Summary of command-line parameters](#summary-of-command-line-parameters)
-      * [hhblits – HMM-HMM-based lighting-fast iterative sequence search](#hhblits--hmm-hmm-based-lighting-fast-iterative-sequence-search)
-      * [hhsearch – search a database of HMMs with a query MSA or HMM](#hhsearch--search-a-database-of-hmms-with-a-query-msa-or-hmm)
-      * [hhfilter – filter an MSA](#hhfilter--filter-an-msa)
-      * [hhmake – build an HMM from an input alignment](#hhmake--build-an-hmm-from-an-input-alignment)
-      * [hhalign – align a query MSA/HMM to a template MSA/HMM](#hhalign--align-a-query-msahmm-to-a-template-msahmm)
-      * [reformat.pl – reformat one or many alignments](#reformatpl--reformat-one-or-many-alignments)
-      * [addss.pl – add predicted secondary structure to an MSA or HMM](#addsspl--add-predicted-secondary-structure-to-an-msa-or-hmm)
-      * [hhmakemodel.pl and hhmakemodel.py – generate MSAs or coarse 3D models from HHsearch results file](#hhmakemodelpl-and-hhmakemodelpy--generate-msas-or-coarse-3d-models-from-hhsearch-results-file)
-      * [hhsuitedb.pl – Build an HHsuite database](#hhsuitedbpl--build-an-hhsuite-database)
-      * [splitfasta.pl – Split multi-sequence FASTA file into single-sequence files](#splitfastapl--split-multi-sequence-fasta-file-into-single-sequence-files)
-      * [renumberpdb.pl – Renumber indices in PDB file to match input sequence indices](#renumberpdbpl--renumber-indices-in-pdb-file-to-match-input-sequence-indices)
-      * [cif2fasta.py – Create a fasta file from cif files](#cif2fastapy--create-a-fasta-file-from-cif-files)
-      * [pdbfilter.py – Filter sequences from the PDB (requires MMseqs2)](#pdbfilterpy--filter-sequences-from-the-pdb-requires-mmseqs2)
-   * [License](#license)
-   * [Contributors and Contact](#contributors-and-contact)
-   * [Acknowledgments](#acknowledgments)
 
 # Introduction
 
@@ -293,8 +233,10 @@ Set paths: To allow the HHsuite perl scripts to find the binaries, set
 the HHLIB variable to your hh directory and put the location of your
 HHsuite binaries and scripts into your search path:  
 
-    $ export HHLIB="<path>/hhsuite-<version>"
-    $ export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
+export HHLIB="<path>/hhsuite-<version>"
+export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
+```
 
 To avoid typing these commands every time you open a new shell, you may
 add the following lines to the `.bashrc`, `.kshrc`, `.cshrc` or
@@ -397,10 +339,12 @@ modern 3GHz Intel/AMD core takes around, say, 60s on average. After each
 search iteration, HHblits needs to read around (3000) a3m or hhm files
 on disk that passed the prefilter. The total number of expected file
 accesses per second is therefore:
+
 ```
 number of file accesses =
     4 nodes * 32 CPU cores * 3000 files / 60s = 6400s
 ```
+
 A typical server hard disk has a latency of around 5ms and can
 therefore randomly access only 200 files per second. Hence, if all cores
 need to access the files from the same RAID disk array, 4 CPU cores
@@ -605,7 +549,7 @@ results in shorter but very precise alignments. The default value of
 
 To avoid unnecessarily large and diverse MSAs, HHblits stops iterating
 when the diversity of the query MSA – measured as number of effective
-sequences, see [[How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated) – grows passed a threshold of
+sequences, see [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated) – grows passed a threshold of
 10.0. This threshold can be modified with the `--neffmax <float>`
 option. See [HHsearch/HHblits model format (hhm-format)](#hhsearchhhblits-model-format-hhm-format) for a description of how the
 number of effective sequences is calculated in HH-suite.
@@ -648,7 +592,9 @@ name, the script tries to add the DSSP states as well. Open the
 `query.a3m` file and check out the two lines that have been added to the
 MSA. Now you can generate a hidden Markov model (HMM) from this MSA:
 
-    $ hhmake -i query.a3m
+```
+hhmake -i query.a3m
+```
 
 The default output file is `query.hhm`. By default, the option `-M
 first` will be used. This means that exactly those columns of the MSAs
@@ -708,12 +654,14 @@ To get started we obtain the protein sequence of TvLDH from GeneBank
 copy-paste the protein sequence into a new file named `query.seq`. The
 content of this file should somewhat look similar to this.
 
-    >TvLDH
-    MSEAAHVLITGAAGQIGYILSHWIASGELYGDRQVYLHLLDIPPAMNRLTALTMELEDCAFPHLAGFVATTDP
-    KAAFKDIDCAFLVASMPLKPGQVRADLISSNSVIFKNTGEYLSKWAKPSVKVLVIGNPDNTNCEIAMLHAKNL
-    KPENFSSLSMLDQNRAYYEVASKLGVDVKDVHDIIVWGNHGESMVADLTQATFTKEGKTQKVVDVLDHDYVFD
-    TFFKKIGHRAWDILEHRGFTSAASPTKAAIQHMKAWLFGTAPGEVLSMGIPVPEGNPYGIKPGVVFSFPCNVD
-    KEGKIHVVEGFKVNDWLREKLDFTEKDLFHEKEIALNHLAQ
+```
+>TvLDH
+MSEAAHVLITGAAGQIGYILSHWIASGELYGDRQVYLHLLDIPPAMNRLTALTMELEDCAFPHLAGFVATTDP
+KAAFKDIDCAFLVASMPLKPGQVRADLISSNSVIFKNTGEYLSKWAKPSVKVLVIGNPDNTNCEIAMLHAKNL
+KPENFSSLSMLDQNRAYYEVASKLGVDVKDVHDIIVWGNHGESMVADLTQATFTKEGKTQKVVDVLDHDYVFD
+TFFKKIGHRAWDILEHRGFTSAASPTKAAIQHMKAWLFGTAPGEVLSMGIPVPEGNPYGIKPGVVFSFPCNVD
+KEGKIHVVEGFKVNDWLREKLDFTEKDLFHEKEIALNHLAQ
+```
 
 The search results obtained by querying the TvLDH sequence against the
 PDB70 will be significantly better if we use a MSA instead of a single
@@ -737,27 +685,29 @@ Note that we now output a hhr file `results.hhr` instead of an a3m file.
 Before we convert the search results to a format that is readable by
 MODELLER, let us quickly inspect `results.hhr`.
 
-    Query         TvLDH
-    Match_columns 333
-    No_of_seqs    2547 out of 8557
-    Neff          11.6151
-    Searched_HMMs 1566
-    Date          Tue Aug 16 11:35:02 2016
-    Command       hhblits -i query.a3m -o results.hhr -d pdb70 -cpu 32 -n 2
-    
-     No Hit                             Prob E-value P-value  Score    SS Cols Query HMM  Template HMM
-      1 7MDH_C MALATE DEHYDROGENASE; C 100.0 1.5E-39 1.3E-43  270.1   0.0  326    3-333    31-358 (375)
-      2 4UUL_A L-LACTATE DEHYDROGENASE 100.0 1.8E-35 1.6E-39  244.5   0.0  332    1-332     1-332 (341)
-      3 4UUP_A MALATE DEHYDROGENASE (E 100.0 2.2E-35 1.9E-39  243.8   0.0  332    1-332     1-332 (341)
-      4 4UUM_B L-LACTATE DEHYDROGENASE 100.0 5.7E-35 5.1E-39  241.5   0.0  333    1-333     1-333 (341)
-      5 1CIV_A NADP-MALATE DEHYDROGENA 100.0 1.6E-34 1.5E-38  241.3   0.0  326    2-332    40-367 (385)
-      6 1Y7T_A Malate dehydrogenase(E. 100.0 3.4E-34 3.1E-38  235.3   0.0  324    1-331     1-325 (327)
-      7 4I1I_A Malate dehydrogenase (E 100.0 3.8E-34 3.4E-38  236.4   0.0  319    2-327    22-343 (345)
-      8 1BMD_A MALATE DEHYDROGENASE (E  99.9 5.9E-34 5.3E-38  233.9   0.0  324    1-331     1-325 (327)
-      9 4H7P_B Malate dehydrogenase (E  99.9 9.9E-34 8.9E-38  233.9   0.0  319    2-327    22-343 (345)
-     10 2EWD_B lactate dehydrogenase,   99.9 1.1E-33 9.5E-38  231.1   0.0  306    1-328     1-314 (317)
-     
-     (...)
+```
+Query         TvLDH
+Match_columns 333
+No_of_seqs    2547 out of 8557
+Neff          11.6151
+Searched_HMMs 1566
+Date          Tue Aug 16 11:35:02 2016
+Command       hhblits -i query.a3m -o results.hhr -d pdb70 -cpu 32 -n 2
+
+ No Hit                             Prob E-value P-value  Score    SS Cols Query HMM  Template HMM
+  1 7MDH_C MALATE DEHYDROGENASE; C 100.0 1.5E-39 1.3E-43  270.1   0.0  326    3-333    31-358 (375)
+  2 4UUL_A L-LACTATE DEHYDROGENASE 100.0 1.8E-35 1.6E-39  244.5   0.0  332    1-332     1-332 (341)
+  3 4UUP_A MALATE DEHYDROGENASE (E 100.0 2.2E-35 1.9E-39  243.8   0.0  332    1-332     1-332 (341)
+  4 4UUM_B L-LACTATE DEHYDROGENASE 100.0 5.7E-35 5.1E-39  241.5   0.0  333    1-333     1-333 (341)
+  5 1CIV_A NADP-MALATE DEHYDROGENA 100.0 1.6E-34 1.5E-38  241.3   0.0  326    2-332    40-367 (385)
+  6 1Y7T_A Malate dehydrogenase(E. 100.0 3.4E-34 3.1E-38  235.3   0.0  324    1-331     1-325 (327)
+  7 4I1I_A Malate dehydrogenase (E 100.0 3.8E-34 3.4E-38  236.4   0.0  319    2-327    22-343 (345)
+  8 1BMD_A MALATE DEHYDROGENASE (E  99.9 5.9E-34 5.3E-38  233.9   0.0  324    1-331     1-325 (327)
+  9 4H7P_B Malate dehydrogenase (E  99.9 9.9E-34 8.9E-38  233.9   0.0  319    2-327    22-343 (345)
+ 10 2EWD_B lactate dehydrogenase,   99.9 1.1E-33 9.5E-38  231.1   0.0  306    1-328     1-314 (317)
+ 
+ (...)
+```
 
 We find that there are several templates that have a high similarity to
 our query. Interestingly, the hit with the most significant E-value
@@ -839,7 +789,9 @@ physico-chemical properties. We can recommend `alnedit` (downloadable
 from [www.eb.tuebingen.mpg.de/?id=421](www.eb.tuebingen.mpg.de/?id=421))
 or `jalview`, for example:
 
-    $ java -jar ~/bioinfo/alnedit.jar query.fil.fas .
+```
+java -jar ~/bioinfo/alnedit.jar query.fil.fas .
+```
 
 ## Building customized databases
 
@@ -865,8 +817,7 @@ Now, to build an MSA with HHblits for each sequence in `<db>_fas.ff{data,index}`
 
 The MSAs are written to the ffindex `<db>_a3m_wo_ss.ff{data,index}`. To
 be sure that everything went smoothly, check that the number of lines in
-`<db>_a3m.ffindex` is the same as the number of lines in
-`<db>_fas.ffindex`.
+`<db>_a3m.ffindex` is the same as the number of lines in `<db>_fas.ffindex`.
 
 The number of HHblits search iterations and the HMM inclusion E-value
 threshold for HHblits can be changed from their default values (2 and
@@ -986,9 +937,11 @@ We compute the completeness of a protein structure by dividing the number of res
 Assume you have a list of filenames in `files.dat` you want to remove
 from an HHsuite database.
 
-    $ ffindex_modify -s -u -f files.dat <db>_a3m.ffindex
-    $ ffindex_modify -s -u -f files.dat <db>_hhm.ffindex
-    $ ffindex_modify -s -u -f files.dat <db>_cs219.ffindex
+```
+ffindex_modify -s -u -f files.dat <db>_a3m.ffindex
+ffindex_modify -s -u -f files.dat <db>_hhm.ffindex
+ffindex_modify -s -u -f files.dat <db>_cs219.ffindex
+```
 
 This deletes the file entries from the ffindex files, however the files
 are still in the ffdata file. This way HHblits and HHsuite won’t be able
@@ -1012,7 +965,9 @@ re-optimize the databases.
 
 If you want to check your HHsuite database you may run:
 
-    $ hhsuitedb.py -o <db> --cpu 1
+```
+hhsuitedb.py -o <db> --cpu 1
+```
 
 `hhsuitedb.py` supports the flag `--force` that tries to fix the
 database. This may lead to the deletion of MSAs from the database.
@@ -1021,16 +976,17 @@ Additionally you may add a3m, hhm and cs219 files with globular
 expressions to an existing database. Please keep in mind that related
 a3m, hhm and cs219 files should have the same name. To make it easier
 you may add just a3m files and the corresponding hhm and cs219 files
-will be calculated by the
-    script.
+will be calculated by the script.
 
-    $ hhsuitedb.py -o <db> --cpu 1 --ia3m=<a3m_glob> --ics219=<cs219_glob> --ihhm=<hhm_glob>
+```
+hhsuitedb.py -o <db> --cpu 1 --ia3m=<a3m_glob> --ics219=<cs219_glob> --ihhm=<hhm_glob>
+```
 
 # Frequently asked questions
 
 ## How do I report a bug?
 
-If you found a bug, PLEASE report it to us using the GitHub issues tracker.
+If you found a bug, please report it to us using [GitHub issues](https://github.com/soedinglab/hh-suite/issues).
 
 ## What are HMM-HMM comparisons and why are they so powerful?
 
@@ -1265,10 +1221,8 @@ sequences that have an insert at position `i`, and `Neff_D(i)` refers
 to the diversity of subaligment `Ali_D(i)` of all sequences that have
 a Delete (a gap) at position `i` of the full alignment.
 
-## On how to use HHsuite tools
-
-**Do HHsearch and HHblits work fine with multi-domain
-sequences?** HHblits and HHsearch have been designed to work with
+## Do HHsearch and HHblits work fine with multi-domain sequences?
+HHblits and HHsearch have been designed to work with
 multi-domain queries. However, the chances for false positives entering
 the query alginment during the HHblits iterations is greater for
 multi-domain proteins. For long sequences, it may therefore be of
@@ -1277,15 +1231,15 @@ to cut the query sequence into smaller parts on the basis of the
 identified structural domains. Pfam or CDD are - in our opinion - less
 suitable to determine domain boundaries.
 
-**How do I best build HMMs for integral membrane
-proteins?** Despite the biased amino acid composition in their
+##How do I best build HMMs for integral membrane proteins?
+Despite the biased amino acid composition in their
 integral membrane helices, membrane proteins behave very well in HMM-HMM
 comparisons. In many benchmark tests and evolutionary studies we have
 not noticed any higher rates of false positives than with cytosolic
 proteins.
 
-**How do I reconcile overlapping and conflicting domain
-predictions**, for example when domain A is predicted from
+## How do I reconcile overlapping and conflicting domain predictions?
+For example when domain A is predicted from
 residues 2-50 with 98% probability and domain B from 2-200 with 95%
 probability? The probability that a pair of residues is correctly
 aligned is the product of the probability for the database match to be
@@ -1299,8 +1253,8 @@ alignments in the overlapping region such that the sum of total
 probabilities is maximized. There is no script yet that does this
 automatically.
 
-**How can I build a phylogenetic tree for HMMs?** I would
-use a similarity measure like the raw score per alignment length. You
+## How can I build a phylogenetic tree for HMMs?
+I would use a similarity measure like the raw score per alignment length. You
 might also add the secondary structure score to the raw score with some
 weight. Whereas probabilities, E-values, and P-values are useful for
 deciding whether a match is a reliable homolog or not, they are not
@@ -1326,8 +1280,8 @@ filtering can be done using:
 hhfilter -i <MSA.a3m> -o <MSA_filt.a3m> -neff 5
 ```
 
-**Can I weight some residues more than others during the HMM-HMM
-alignment?** For example to select templates for homology
+## Can I weight some residues more than others during the HMM-HMM alignment?
+For example to select templates for homology
 modeling, it could make sense to weight residues around the known
 functional site more strongly. This might also positively impact the
 query-template alignment itself. Well, directly weighting query or
@@ -1353,7 +1307,8 @@ word of caution is advised: HMMs built from a diverse set of training
 sequences already contain quantitative information about the degree of
 conservation for each position.
 
-**Don’t I need to calibrate my query or database HMM?** No. If you don’t specify otherwise, the two parameters
+## Don’t I need to calibrate my query or database HMM?
+No. If you don’t specify otherwise, the two parameters
 of the extreme-value distribution for the query are estimated by a
 neural network from the lengths and diversities `N_eff` of
 query and database HMMs that was trained on a large set of example
@@ -1361,9 +1316,8 @@ queries-template pairs, in an approach similar to the one used in .
 However, the old calibration is still available as an option in
 HHsearch.
 
-**Should I use the `-global` option to build MSAs** for an
-HHsuite database if I am intersted in global alignments to these
-database HMMs? Never use `-global` when building MSAs by iterative
+## Should I use the `-global` option to build MSAs if I am intersted in global alignments to these database HMMs?
+Never use `-global` when building MSAs by iterative
 searches with HHblits. Remember that global alignments are very greedy
 alignments, where alignments stretch to the ends of either query of
 database HMM, no matter what. Global alignments will therefore often
@@ -1373,16 +1327,14 @@ matches when searching with this MSA. But you may use `-global` when
 searching (with a single iteration) for global matches of your query
 HMMs through your customized HHsuite database, for example.
 
-**How many iterations of hhblits should I use to search my
-customized genome database?** One iteration! Doing more than one
+## How many iterations of hhblits should I use to search my customized genome database?
+One iteration! Doing more than one
 search iterations in general only makes sense in order to build up a
 diverse MSA of homologous sequences by searching through the Uniclust30
 or a clustered NR databases.
 
-## About HHsuite databases
-
-**How can I retrieve database A3M or HHM files from my HH-suite
-database?** For reasons of efficiency, the MSA A3M and HHM model
+## How can I retrieve database A3M or HHM files from my HH-suite database?
+For reasons of efficiency, the MSA A3M and HHM model
 files are packed into two files, `<db>_a3m.ffdata` and
 `<db>_hhm.ffdata`, each with its own index file. The contained files are
 easy to extract from the packed files. For example, to dump
@@ -1396,7 +1348,7 @@ the ffindex data structures to directory `tmp/scop70`, type
 
     $ ffindex_unpack scop70_a3m.ffdata scop70_a3m.ffindex tmp/scop70/ .
 
-**How can I build my own UniProt database for HHblits?**
+## How can I build my own UniProt database for HHblits?
 The procedure to cluster the nr or UniProt databases is more complicated
 than building a database for a genome or for the sequences in the pdb.
 As its first step it involves clustering these huge databases down to
@@ -1408,8 +1360,8 @@ Because of the large number of files to generate, these scripts need to
 be run on a computer cluster and this would require considerable
 computer savviness.
 
-**Will you offer an HHsuite database that includes environmental
-sequences?** We have not seen significant improvements in remote
+## Will you offer an HHsuite database that includes environmental sequences?
+We have not seen significant improvements in remote
 homology detection through inclusion of environmental sequences. A
 problem with these sequences is their low quality, in particular
 chimeric sequences from wrong assemblies. This can lead to corrupted
@@ -1419,18 +1371,15 @@ need the env sequences, you have to use our old `buildali.pl` script or
 PSI-BLAST for the time being. An alternative is to use kClust to cluster
 the database yourself. See the previous question.
 
-**How do I read the sequence/HMM headers in the pdb70
-databases?** The pdb70 database is clustered to 70% maximum
+## How do I read the sequence/HMM headers in the pdb70 databases?
+The pdb70 database is clustered to 70% maximum
 pairwise sequence identity to reduce redundancy. The PDB identifiers at
 the end of the description line of sequence `X` list the sequences
 with lower experimental resolution that were removed for having higher
 than 70% sequence identity with PDB sequence `X`. The asterisks
 indicate that a multi-atom ligand is bound in the structure.
 
-## About unexpected HH-suite behavior and troubleshooting
-
-### Why do I get different results when reversing the roles of query
-and template?
+## Why do I get different results when reversing the roles of query and template?
 When taking A as the query, the pairwise alignment and significance scores with 
 template B in the database can be
 different than when B is the query and A the template. By default
@@ -1445,8 +1394,7 @@ HMM or MSA, it might be even better to take the estimate from the
 comparison in which the HMM/MSA with the smaller diversity (measured as
 number of effective sequences, NEFF) is used as the query.
 
-### Why do I sometimes get the same database hit twice with
-different probabilities?
+## Why do I sometimes get the same database hit twice with different probabilities?
 Each line in the summary hit list refers to an alignment with an HMM in the database, not to the database
 HMM itself. Sometimes, alternative (suboptimal) alignments covering a
 different part of either the query or the database HMM may appear in the
@@ -1454,7 +1402,7 @@ hit list. Usually, both the optimal and the alternative alignments are
 correct, in particular when the query or the database HMMs represent
 repeat proteins.
 
-### Why do I get different results using HHblits and HHsearch when I search with the same query through the same database?
+## Why do I get different results using HHblits and HHsearch when I search with the same query through the same database?
 There are two reasons. First, some hits that hhsearch shows
 might not have passed the prefilter in hhblits. The option
 `-prepre_smax_thresh <bits>` lets you modify the minimum score threshold
@@ -1469,8 +1417,7 @@ total E-values . These E-values are slightly better in distinguishing
 true from false hits, because they combine the partly independent
 information from two comparisons.
 
-## Why do I get different results when I perform `2` and `1+1` iterations
-with HHblits?
+## Why do I get different results when I perform `2` and `1+1` iterations with HHblits?
 When you do a single iteration and start a second
 iteration with the A3M output file from the first iteration, the
 alignments should be nearly the same as if you do two iterations
@@ -1489,8 +1436,8 @@ full search) and in the second case it is calculated for the second
 prefilter search, performed with the query MSA obtained *after* the
 first search iteration.
 
-## Why do I get a segmentation fault when calling hhblits on our
-new machine? Often, segmentation faults can be caused by too
+## Why do I get a segmentation fault when calling hhblits on our new machine?
+Often, segmentation faults can be caused by too
 little available memory. HHblits needs memory to read the entire column
 state file into memory for prefiltering. For Viterbi HMM-HMM
 alignment it needs about:
@@ -1516,7 +1463,7 @@ Also try using `-cpu 1 -maxmem 1` to reduce memory requirements. If it
 still does not work, follow the tipps in subsection
 [\[report-bug\]](#report-bug) to report your problems to us.
 
-**I obtain different results for the same query sequence on the web server and on my local version using HHblits and HHsearch.**
+## I obtain different results for the same query sequence on the web server and on my local version using HHblits and HHsearch.
 
   - Check the exact command line calls for HHblits and HHsearch from the
     log file accessible on the results page of the server. If any of the
@@ -1533,8 +1480,7 @@ still does not work, follow the tipps in subsection
     database. You can download the db MSA by clicking the alignment logo
     above the query-template pairwise profile-profile alignment.
 
-## I find an alignment of my query and a template with the exact
-same sequence, but they are aligned incorrectly.
+## I find an alignment of my query and a template with the exact same sequence, but they are aligned incorrectly.
 I find a gap inserted at residue position 92 in query and position 99 in
 ```
 template:
@@ -1809,19 +1755,19 @@ package.
 To reformat from Clustal format to A3M:
 
 ``` 
-  $ reformat.pl test.aln test.a3m
+reformat.pl test.aln test.a3m
 ```
 
 or explicitly, if the formats can not be recognized from the extensions:
 
 ``` 
-  $ reformat.pl clu a3m test.clustal test.a3m
+reformat.pl clu a3m test.clustal test.a3m
 ```
 
 To reformat from Stockholm to aligned FASTA:
 
 ``` 
-  $ reformat.pl test.sto test.fas
+reformat.pl test.sto test.fas
 ```
 
 ### Example for aligned FASTA format:
@@ -1919,7 +1865,7 @@ alignments can be reformatted to other formats like FASTA or A2M with
 the `reformat.pl` utility:
 
 ``` 
-  reformat.pl test.a3m test.a2m
+reformat.pl test.a3m test.a2m
 ```
 
 Lines beginning with a hash `#` symbol will be treated as commentary
@@ -2003,7 +1949,7 @@ If you absolutely need to use HMMER format, you can convert it to hhm
 format with `hhmake`:
 
 ``` 
-  $ hhmake -i test.hmm -o test.hhm
+hhmake -i test.hmm -o test.hhm
 ```
 
 This works only for a single HMM per file, not for concatenated HMMs.
