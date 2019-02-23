@@ -219,7 +219,7 @@ Here, `num_threads` is the number of threads specified with option `-cpu <int>`.
 Due to the high number of random file accesses by HHblits, it is
 important for good efficiency that the databases used by HHblits are
 placed in RAM disk or on a local solid state drive (SSD). See section
-[Efficiency](#efficiency) for details.
+[Running HHblits efficiently on a computer cluster](#running-hhblits-efficiently-on-a-computer-cluster) for details.
 
 ### Support for SSE2 instruction set
 
@@ -382,7 +382,7 @@ See section [3.5](#building_dbs) for how to build your own databases.
 databases on a local SSD drive of the computer running HHblits/HHsearch,
 if possible. Otherwise file access times on your (shared) remote file
 server of local HD drive might limit the performance of
-HHblits/HHsearch. For explanations, see section [2.5](#efficiency).
+HHblits/HHsearch.
 
 ## Running HHblits efficiently on a computer cluster
 When HHblits runs on many cores of a compute cluster and accesses the
@@ -505,8 +505,8 @@ The database `scop70_1.75` can be obtained from our [FTP](http://wwwuser.gwdg.de
 If the input file is an MSA or a single sequence, HHsearch calculates an
 HMM from it and then aligns this query HMM to all HMMs in the
 `scop70_1.75` database using the Viterbi algorithm. After the search,
-the most significant HMMs are realigned using the more accurate Maximum
-Accuracy (MAC) algorithm (subsection [MAC](#MAC)). After the realignment
+the most significant HMMs are realigned using the more accurate [Maximum
+Accuracy (MAC) algorithm](#what-does-the-maximum-accuracy-alignment-algorithm-do). After the realignment
 phase, the complete search results consisting of the summary hit list
 and the pairwise query-template alignments are written to the output
 file, `data/query.hhr`. The `hhr` result file format was designed to be
@@ -605,9 +605,9 @@ results in shorter but very precise alignments. The default value of
 
 To avoid unnecessarily large and diverse MSAs, HHblits stops iterating
 when the diversity of the query MSA – measured as number of effective
-sequences, see section [Alignment formats](#aliformats) – grows passed a threshold of
+sequences, see [[How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated) – grows passed a threshold of
 10.0. This threshold can be modified with the `--neffmax <float>`
-option. See subsection [HHM Format](#hhmformat) for a description of how the
+option. See [HHsearch/HHblits model format (hhm-format)](#hhsearchhhblits-model-format-hhm-format) for a description of how the
 number of effective sequences is calculated in HH-suite.
 
 To avoid that the final MSAs grows unnecessarily large, by default, the
@@ -622,7 +622,7 @@ hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018
 ```
 
 The A3M format uses small letters to mark inserts and capital letters to
-designate match and delete columns (see subsection [6.1](#aliformats)),
+designate match and delete columns (see [Multiple sequence alignment formats](#multiple-sequence-alignment-formats)),
 allowing you to omit gaps aligned to insert columns. The A3M format
 therefore uses much less space for large alignments than FASTA but looks
 misaligned to the human eye. Use the `reformat.pl` script to reformat
@@ -951,8 +951,8 @@ by default removes sequences which are shorter than 30 residues and/or
 comprise only the residue ’X’.
 
 If you wish to exhaustively search the PDB, skip the following steps and
-continue with the instructions described in Section
-[3.5](#building_dbs). However, to increase the speed of database
+continue with the instructions described in section
+[Building customized databases](#building-customized-databases). However, to increase the speed of database
 searches, e.g. on systems with limited resources, you can reduce the
 number of sequences by clustering them with MMseqs2 and selecting
 representative sequences with `pdbfilter.py`. To cluster the sequences
@@ -976,8 +976,8 @@ identifying the ones having either the highest resolution
 annotation file `pdb_filter.dat` which both were created by
 `cif2fasta.py`, and the cluster assignments from MMseqs2
 (`pdb70_clu.tsv`) as input and outputs the final `pdbXX.fas`. Use this
-fasta file to complete the creation of your database (see Section
-[3.5](#building_dbs)).
+fasta file to complete the creation of your database (see section
+[Building customized databases](#building-customized-databases)).
 
 We compute the completeness of a protein structure by dividing the number of residues that are found in the ATOM section by the total number of residues declared in the `pdbx_seq_one_letter_code` entry of the `entity_poly` table.
 
@@ -1243,8 +1243,8 @@ compare the results.
 The number of effective sequences of the full alignment, which appears
 as NEFF in the header of each hhm file, is the average of local values
 `Neff_M(i)` over all alignment positions `i`. The values `Neff_M(i)`
-are given in the main model section of the hhm model files (subsection
-[6.2](#hhmformat)). They quantify the *local* diversity of the alignment
+are given in the main model section of the `hhm` model files (subsection
+[HHsearch/HHblits model format](#hhsearchhhblits-model-format-hhm-format)). They quantify the *local* diversity of the alignment
 in a region around position `i`. More precisely, `Neff_M(i)` measures
 the diversity of subalignment `Ali_M(i)` that contains all sequences
 that have a residue at column `i` of the full alignment. The
@@ -1308,15 +1308,15 @@ suitable for measuring similarities because they strongly depend on the
 length of the alignment, roughly like:
 
 ```
-\(\mathrm{P-value} \propto \exp(\lambda \times \mathrm{average\_similarity} \times \mathrm{length})\),
+P-value ∝ exp^(λ * average_similarity * length),
 ```
 
 with some constant `lambda` of order 1. The probability has an even
 more complex dependence on length. Also, the “Similarity” given above
 the alignment blocks is a simple substitution matrix score per column
 between the query and template master sequences and does not capture the
-evolutionary information contained in the MSAs (see subsection
-[5.2](#aliblocksformat)). One note of caution: Large, diverse MSAs are
+evolutionary information contained in the MSAs (see
+[HMM-HMM pairwise alignments](#hmm-hmm-pairwise-alignments)). One note of caution: Large, diverse MSAs are
 usually more sensitive to find homologs than narrower ones. Therefore, I
 would limit the diversity of all HMMs to some reasonable number (perhaps
 around 5 or 7, depending on how far diverged your HMMs are). This
@@ -1429,9 +1429,10 @@ indicate that a multi-atom ligand is bound in the structure.
 
 ## About unexpected HH-suite behavior and troubleshooting
 
-**Why do I get different results when reversing the roles of query
-and template?** When taking A as the query, the pairwise
-alignment and significance scores with template B in the database can be
+### Why do I get different results when reversing the roles of query
+and template?
+When taking A as the query, the pairwise alignment and significance scores with 
+template B in the database can be
 different than when B is the query and A the template. By default
 hhblits, hhsearch, and hhalign add context-specific pseudocounts to the
 query MSA or HMM whereas the much faster substitution matrix
@@ -1444,17 +1445,17 @@ HMM or MSA, it might be even better to take the estimate from the
 comparison in which the HMM/MSA with the smaller diversity (measured as
 number of effective sequences, NEFF) is used as the query.
 
-**Why do I sometimes get the same database hit twice with
-different probabilities?** Each line in the summary hit list
-refers to an alignment with an HMM in the database, not to the database
+### Why do I sometimes get the same database hit twice with
+different probabilities?
+Each line in the summary hit list refers to an alignment with an HMM in the database, not to the database
 HMM itself. Sometimes, alternative (suboptimal) alignments covering a
 different part of either the query or the database HMM may appear in the
 hit list. Usually, both the optimal and the alternative alignments are
 correct, in particular when the query or the database HMMs represent
 repeat proteins.
 
-**Why do I get different results using HHblits and HHsearch** when I search with the same query through the same
-database? There are two reasons. First, some hits that hhsearch shows
+### Why do I get different results using HHblits and HHsearch when I search with the same query through the same database?
+There are two reasons. First, some hits that hhsearch shows
 might not have passed the prefilter in hhblits. The option
 `-prepre_smax_thresh <bits>` lets you modify the minimum score threshold
 of the first, gapless alignment prefilter (default is 10 bits). Option
@@ -1468,8 +1469,9 @@ total E-values . These E-values are slightly better in distinguishing
 true from false hits, because they combine the partly independent
 information from two comparisons.
 
-**Why do I get different results when I perform `2` and `1+1` iterations
-with HHblits?** When you do a single iteration and start a second
+## Why do I get different results when I perform `2` and `1+1` iterations
+with HHblits?
+When you do a single iteration and start a second
 iteration with the A3M output file from the first iteration, the
 alignments should be nearly the same as if you do two iterations
 (`-n 2`) Why not exactly the same? Because when doing multiple
@@ -1487,8 +1489,8 @@ full search) and in the second case it is calculated for the second
 prefilter search, performed with the query MSA obtained *after* the
 first search iteration.
 
-**Why do I get a segmentation fault when calling hhblits on our
-new machine?** Often, segmentation faults can be caused by too
+## Why do I get a segmentation fault when calling hhblits on our
+new machine? Often, segmentation faults can be caused by too
 little available memory. HHblits needs memory to read the entire column
 state file into memory for prefiltering. For Viterbi HMM-HMM
 alignment it needs about:
@@ -1531,20 +1533,21 @@ still does not work, follow the tipps in subsection
     database. You can download the db MSA by clicking the alignment logo
     above the query-template pairwise profile-profile alignment.
 
-**I find an alignment of my query and a template with the exact
-same sequence, but they are aligned incorrectly.** I find a gap
-inserted at residue position 92 in query and position 99 in
-    template:
+## I find an alignment of my query and a template with the exact
+same sequence, but they are aligned incorrectly.
+I find a gap inserted at residue position 92 in query and position 99 in
+```
+template:
 
-    Q ss_pred             CcEEEeeCCCC-CCCeEEEEEECCeeEEEEEEECCCCcEEEEEEeeCCHHHHHHHHhhCCCccceeEEEecccCCCCCCe
-    Q Pr_1             81 GAFLIRESESA-PGDFSLSVKFGNDVQHFKVLRDGAGKYFLWVVKFNSLNELVDYHRSTSVSRNQQIFLRDIEQVPQQPT  159 (217)
-    Q Consensus        81 ~~~~~~~~~~~-~~~~~~s~~~~~~~~~~~i~~~~~~~~~~~~~~f~s~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  159 (217)
-                          |.+++|.+... ++.+.+ +..++.++|+++.....+.|+.+...|.++..++.++...+....................
-    T Consensus        81 G~flvR~s~~~~~~~~~l-v~~~~~v~h~~i~~~~~g~~~~~~~~f~sl~~Lv~~y~~~~~~~~~~~~l~~~~~~~~~~~  159 (217)
-    T 1gri_A           81 GAFLIRESESAPGDFSLS-VKFGNDVQHFKVLRDGAGKYFLWVVKFNSLNELVDYHRSTSVSRNQQIFLRDIEQVPQQPT  159 (217)
-    T ss_dssp             TCEEEEECSSSTTCEEEE-EEETTEEEEEEEEECSSSCEESSSCEESSHHHHHHHHHHSCSSSSTTCCCCBCCCCCCCCC
-    T ss_pred             CeEEEEECCCCCCCcEEE-EECCCceeEEEEEECCCCcEEEeeEecCCHHHHHHHhhcCCCccccceeccccccccCCce
-
+Q ss_pred             CcEEEeeCCCC-CCCeEEEEEECCeeEEEEEEECCCCcEEEEEEeeCCHHHHHHHHhhCCCccceeEEEecccCCCCCCe
+Q Pr_1             81 GAFLIRESESA-PGDFSLSVKFGNDVQHFKVLRDGAGKYFLWVVKFNSLNELVDYHRSTSVSRNQQIFLRDIEQVPQQPT  159 (217)
+Q Consensus        81 ~~~~~~~~~~~-~~~~~~s~~~~~~~~~~~i~~~~~~~~~~~~~~f~s~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  159 (217)
+                    |.+++|.+... ++.+.+ +..++.++|+++.....+.|+.+...|.++..++.++...+....................
+T Consensus        81 G~flvR~s~~~~~~~~~l-v~~~~~v~h~~i~~~~~g~~~~~~~~f~sl~~Lv~~y~~~~~~~~~~~~l~~~~~~~~~~~  159 (217)
+T 1gri_A           81 GAFLIRESESAPGDFSLS-VKFGNDVQHFKVLRDGAGKYFLWVVKFNSLNELVDYHRSTSVSRNQQIFLRDIEQVPQQPT  159 (217)
+T ss_dssp             TCEEEEECSSSTTCEEEE-EEETTEEEEEEEEECSSSCEESSSCEESSHHHHHHHHHHSCSSSSTTCCCCBCCCCCCCCC
+T ss_pred             CeEEEEECCCCCCCcEEE-EECCCceeEEEEEECCCCcEEEeeEecCCHHHHHHHhhcCCCccccceeccccccccCCce
+```
 The seemingly incorrect alignment is explained by the fact that HHsearch
 / HHblits aligns profile HMMs, not sequences directly. In this example,
 the query and template multiple sequence alignments (MSAs) from which
