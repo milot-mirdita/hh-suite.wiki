@@ -652,13 +652,6 @@ identity with query sequence (`-qid <int>`), or minimum coverage with
 query (`-cov <int>`). But beware of reducing the diversity of your MSAs
 too much, as this will lower the sensitivity to detect remote homologs.
 
-Previous versions of HHsuite (the ’HHsearch package’) included a perl
-script `buildali.pl` to build MSAs for a query sequence using PSI-BLAST
-as its search engine. Because HHblits performs better than PSI-BLAST in
-all aspects that we have tested, we decided to remove this script from
-HHsuite. It can still be downloaded as part of HHsearch version
-1.5.0.
-
 ## Example: Comparative protein structure modeling using HHblits and MODELLER
 
 A three-dimensional (3D) structure greatly facilitates the functional
@@ -1404,29 +1397,21 @@ ffindex_unpack scop70_a3m.ffdata scop70_a3m.ffindex tmp/scop70/ .
 ```
 
 ## How can I build my own UniProt database for HHblits?
-The procedure to cluster the nr or UniProt databases is more complicated
-than building a database for a genome or for the sequences in the pdb.
+The procedure to cluster the UniProt databases is more complicated
+than building a database for a genome or for the sequences in the PDB.
 As its first step it involves clustering these huge databases down to
-20%-30% sequence identity. The clustering is done in our lab using a new
-method, [MMseqs2](https://github.com/soedinglab/mmseqs2). We will add all
-scripts to build these HHsuite databases to the HHsuite in due time.
+20%-30% sequence identity. The clustering is done in our lab using [MMseqs2](https://github.com/soedinglab/mmseqs2). We provide this database - the [Uniclust30](https://uniclust.mmseqs.com) - including all
+[scripts](https://github.com/soedinglab/uniclust-pipeline/tree/develop) to build it.
 These scripts generate A3M files, HHM files, and consensus sequences.
 Because of the large number of files to generate, these scripts need to
 be run on a computer cluster and this would require considerable
 computer savviness.
 
 ## Will you offer an HHsuite database that includes environmental sequences?
-We have not seen significant improvements in remote
-homology detection through inclusion of environmental sequences. A
-problem with these sequences is their low quality, in particular
-chimeric sequences from wrong assemblies. This can lead to corrupted
-profiles in iterative searches. We therefore have no immediate plans to
-provide a UniProt+env or nr+env for hhblits. If you think you really
-need the env sequences, you have to use our old `buildali.pl` script or
-PSI-BLAST for the time being. An alternative is to use kClust to cluster
-the database yourself. See the previous question.
+Currently we do not provide environmental databases for the HH-suite. Please use [MMseqs2](https://github.com/soedinglab/mmseqs2) to search through such datasets.
+MMseqs2 can easily search through the largest data such, such as assembled proteins from environmental metagenomes. We offer a [Soil Reference Catalog (SRC) and a Marine Eukaryotic Reference Catalog](https://github.com/soedinglab/plass#soil-reference-catalog-src-and-marine-eukaryotic-reference-catalog-merc), with billions of environmental proteins.
 
-## How do I read the sequence/HMM headers in the pdb70 databases?
+## How do I read the sequence/HMM headers in the PDB70 databases?
 The pdb70 database is clustered to 70% maximum
 pairwise sequence identity to reduce redundancy. The PDB identifiers at
 the end of the description line of sequence `X` list the sequences
