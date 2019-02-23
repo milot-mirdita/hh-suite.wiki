@@ -18,7 +18,7 @@ fully automated version of HHpred based on HHsearch and HHblits was
 ranked best out of 81 servers in template-based structure prediction.
 HHblits can build high-quality MSAs starting from single sequences or
 from MSAs. It transforms these into a query HMM and iteratively searches
-through Uniclust30 database by adding significantly similar sequences
+through [Uniclust30](https://uniclust.mmseqs.com) database by adding significantly similar sequences
 from the previous search to the updated query HMM for the next search
 iteration. Compared to PSI-BLAST, HHblits is faster, up to twice as
 sensitive and produces more accurate alignments. HHblits uses the same
@@ -151,7 +151,7 @@ previous search iteration to the query HMM for the next search. Because
 HHblits is based on the pairwise alignment of profile HMMs, it needs its
 own type of databases that contain multiple sequence alignments and the
 corresponding profile HMMs instead of single sequences. The HHsuite
-database Uniclust30 is generated regularly by clustering the UniProt
+database [Uniclust30](https://uniclust.mmseqs.com) is generated regularly by clustering the UniProt
 KB into groups of similar sequences alignable over at least 80% of
 their length and down to ∼30% pairwise sequence identity. This
 database can be downloaded together with HHblits. HHblits uses the
@@ -296,10 +296,10 @@ The following HH-suite databases, which can be searched by HHblits and HHsearch,
 http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
 ```
 
- * Uniclust30: Based on UniProt KB, clustered to 30% seq. identity
+ * [Uniclust30](https://uniclust.mmseqs.com): Based on UniProt KB, clustered to 30% seq. identity
  * PDB70: Representatives from PDB (70% max. sequence identity), updated weekly
  * scop70: Representatives from SCOP (70% max. sequence identity)
- * PfamA: [Pfam A](https://pfam.xfam.org) database
+ * [Pfam A](https://pfam.xfam.org): Protein Family database
 
 The databases consist of usually to following six files, which all start with the
 name of the database, followed by different extensions:
@@ -322,7 +322,7 @@ models using tools such as grep or search functions in text editors
 `.ffindex` files contain indices to provide fast access to these packed
 files.
 
-To get started, download the Uniclust30 database. For example:
+To get started, download the [Uniclust30](https://uniclust.mmseqs.com) database. For example:
 
 ```
 cd ~/programs/hh  % change to HHsuite directory
