@@ -442,7 +442,7 @@ in `query.a3m`, type
 hhsearch -cpu 4 -i data/query.a3m -d databases/scop70_1.75 -o data/query.hhr
 ```
 
-(The database `scop70_1.75` can be obtained from our [FTP](http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs).
+The database `scop70_1.75` can be obtained from our [FTP](http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs).
 If the input file is an MSA or a single sequence, HHsearch calculates an
 HMM from it and then aligns this query HMM to all HMMs in the
 `scop70_1.75` database using the Viterbi algorithm. After the search,
