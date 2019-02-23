@@ -40,6 +40,83 @@ Discriminative modelling of context-specific amino acid substitution probabiliti
 Protein homology detection by HMM-HMM comparison.
 *Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
 
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+   * [Installation of the HHsuite and its databases](#installation-of-the-hhsuite-and-its-databases)
+      * [Supported platforms and hardware requirements](#supported-platforms-and-hardware-requirements)
+         * [Support for SSE2 instruction set](#support-for-sse2-instruction-set)
+      * [Installation from source code](#installation-from-source-code)
+      * [Package installation](#package-installation)
+         * [Installation under 64-bit Linux with the Red Hat package manager RPM](#installation-under-64-bit-linux-with-the-red-hat-package-manager-rpm)
+      * [HH-suite databases](#hh-suite-databases)
+      * [Running HHblits efficiently on a computer cluster](#running-hhblits-efficiently-on-a-computer-cluster)
+   * [Brief tutorial to HHsuite tools](#brief-tutorial-to-hhsuite-tools)
+      * [Overview of programs](#overview-of-programs)
+      * [Searching databases of HMMs using HHsearch and HHblits](#searching-databases-of-hmms-using-hhsearch-and-hhblits)
+      * [Generating a multiple sequence alignment using HHblits](#generating-a-multiple-sequence-alignment-using-hhblits)
+      * [Example: Comparative protein structure modeling using HHblits and MODELLER](#example-comparative-protein-structure-modeling-using-hhblits-and-modeller)
+      * [Visually checking an MSA for corrupted regions](#visually-checking-an-msa-for-corrupted-regions)
+      * [Building customized databases](#building-customized-databases)
+      * [Example: Building a database from the PDB](#example-building-a-database-from-the-pdb)
+      * [Modifying or extending existing databases](#modifying-or-extending-existing-databases)
+   * [Frequently asked questions](#frequently-asked-questions)
+      * [How do I report a bug?](#how-do-i-report-a-bug)
+      * [What are HMM-HMM comparisons and why are they so powerful?](#what-are-hmm-hmm-comparisons-and-why-are-they-so-powerful)
+      * [When can the HH-suite be useful for me?](#when-can-the-hh-suite-be-useful-for-me)
+      * [What does homology mean and why is it important?](#what-does-homology-mean-and-why-is-it-important)
+      * [How can I verify if a database match is homologous?](#how-can-i-verify-if-a-database-match-is-homologous)
+      * [What does the maximum accuracy alignment algorithm do?](#what-does-the-maximum-accuracy-alignment-algorithm-do)
+      * [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated)
+      * [Do HHsearch and HHblits work fine with multi-domain sequences?](#do-hhsearch-and-hhblits-work-fine-with-multi-domain-sequences)
+      * [How do I reconcile overlapping and conflicting domain predictions?](#how-do-i-reconcile-overlapping-and-conflicting-domain-predictions)
+      * [How can I build a phylogenetic tree for HMMs?](#how-can-i-build-a-phylogenetic-tree-for-hmms)
+      * [Can I weight some residues more than others during the HMM-HMM alignment?](#can-i-weight-some-residues-more-than-others-during-the-hmm-hmm-alignment)
+      * [Don’t I need to calibrate my query or database HMM?](#dont-i-need-to-calibrate-my-query-or-database-hmm)
+      * [Should I use the -global option to build MSAs if I am intersted in global alignments to these database HMMs?](#should-i-use-the--global-option-to-build-msas-if-i-am-intersted-in-global-alignments-to-these-database-hmms)
+      * [How many iterations of hhblits should I use to search my customized genome database?](#how-many-iterations-of-hhblits-should-i-use-to-search-my-customized-genome-database)
+      * [How can I retrieve database A3M or HHM files from my HH-suite database?](#how-can-i-retrieve-database-a3m-or-hhm-files-from-my-hh-suite-database)
+      * [How can I build my own UniProt database for HHblits?](#how-can-i-build-my-own-uniprot-database-for-hhblits)
+      * [Will you offer an HHsuite database that includes environmental sequences?](#will-you-offer-an-hhsuite-database-that-includes-environmental-sequences)
+      * [How do I read the sequence/HMM headers in the pdb70 databases?](#how-do-i-read-the-sequencehmm-headers-in-the-pdb70-databases)
+      * [Why do I get different results when reversing the roles of query and template?](#why-do-i-get-different-results-when-reversing-the-roles-of-query-and-template)
+      * [Why do I sometimes get the same database hit twice with different probabilities?](#why-do-i-sometimes-get-the-same-database-hit-twice-with-different-probabilities)
+      * [Why do I get different results using HHblits and HHsearch when I search with the same query through the same database?](#why-do-i-get-different-results-using-hhblits-and-hhsearch-when-i-search-with-the-same-query-through-the-same-database)
+      * [Why do I get different results when I perform 2 and 1+1 iterations with HHblits?](#why-do-i-get-different-results-when-i-perform-2-and-11-iterations-with-hhblits)
+      * [Why do I get a segmentation fault when calling hhblits on our new machine?](#why-do-i-get-a-segmentation-fault-when-calling-hhblits-on-our-new-machine)
+      * [I obtain different results for the same query sequence on the web server and on my local version using HHblits and HHsearch.](#i-obtain-different-results-for-the-same-query-sequence-on-the-web-server-and-on-my-local-version-using-hhblits-and-hhsearch)
+      * [I find an alignment of my query and a template with the exact same sequence, but they are aligned incorrectly.](#i-find-an-alignment-of-my-query-and-a-template-with-the-exact-same-sequence-but-they-are-aligned-incorrectly)
+   * [HHsearch/HHblits output: hit list and pairwise alignments](#hhsearchhhblits-output-hit-list-and-pairwise-alignments)
+      * [Summary hit list](#summary-hit-list)
+      * [HMM-HMM pairwise alignments](#hmm-hmm-pairwise-alignments)
+   * [File formats](#file-formats)
+      * [Multiple sequence alignment formats](#multiple-sequence-alignment-formats)
+         * [Example for aligned FASTA format:](#example-for-aligned-fasta-format)
+         * [The same alignment in A2M format looks like this:](#the-same-alignment-in-a2m-format-looks-like-this)
+         * [The same alignment in A3M:](#the-same-alignment-in-a3m)
+         * [Secondary structure information in A3M/A2M or FASTA MSAs for HHsearch/HHblits](#secondary-structure-information-in-a3ma2m-or-fasta-msas-for-hhsearchhhblits)
+         * [Name lines in alignments](#name-lines-in-alignments)
+      * [HHsearch/HHblits model format (hhm-format)](#hhsearchhhblits-model-format-hhm-format)
+   * [Summary of command-line parameters](#summary-of-command-line-parameters)
+      * [hhblits – HMM-HMM-based lighting-fast iterative sequence search](#hhblits--hmm-hmm-based-lighting-fast-iterative-sequence-search)
+      * [hhsearch – search a database of HMMs with a query MSA or HMM](#hhsearch--search-a-database-of-hmms-with-a-query-msa-or-hmm)
+      * [hhfilter – filter an MSA](#hhfilter--filter-an-msa)
+      * [hhmake – build an HMM from an input alignment](#hhmake--build-an-hmm-from-an-input-alignment)
+      * [hhalign – align a query MSA/HMM to a template MSA/HMM](#hhalign--align-a-query-msahmm-to-a-template-msahmm)
+      * [reformat.pl – reformat one or many alignments](#reformatpl--reformat-one-or-many-alignments)
+      * [addss.pl – add predicted secondary structure to an MSA or HMM](#addsspl--add-predicted-secondary-structure-to-an-msa-or-hmm)
+      * [hhmakemodel.pl and hhmakemodel.py – generate MSAs or coarse 3D models from HHsearch results file](#hhmakemodelpl-and-hhmakemodelpy--generate-msas-or-coarse-3d-models-from-hhsearch-results-file)
+      * [hhsuitedb.pl – Build an HHsuite database](#hhsuitedbpl--build-an-hhsuite-database)
+      * [splitfasta.pl – Split multi-sequence FASTA file into single-sequence files](#splitfastapl--split-multi-sequence-fasta-file-into-single-sequence-files)
+      * [renumberpdb.pl – Renumber indices in PDB file to match input sequence indices](#renumberpdbpl--renumber-indices-in-pdb-file-to-match-input-sequence-indices)
+      * [cif2fasta.py – Create a fasta file from cif files](#cif2fastapy--create-a-fasta-file-from-cif-files)
+      * [pdbfilter.py – Filter sequences from the PDB (requires MMseqs2)](#pdbfilterpy--filter-sequences-from-the-pdb-requires-mmseqs2)
+   * [License](#license)
+   * [Contributors and Contact](#contributors-and-contact)
+   * [Acknowledgments](#acknowledgments)
+
 # Introduction
 
 The HHsuite is an open-source software package for highly sensitive
@@ -163,8 +240,8 @@ placed in RAM disk or on a local solid state drive (SSD). See section
 
 ### Support for SSE2 instruction set
 
-HHblits requires a CPU supporting at least the SSE2 (Streaming SIMD Extensions 2) instruction set.
-(See [Wikipedia](https://en.wikipedia.org/wiki/SSE2) for an explanation of SSE2.) Every 64-bit CPU also supports SSE2. By default, the HH-suite binaries are compiled using the most recent supported instruction set on the computer used for compiling.
+HHblits requires a CPU supporting at least the SSE2 [Streaming SIMD Extensions 2](https://en.wikipedia.org/wiki/SSE2) instruction set.
+Every 64-bit CPU also supports SSE2. By default, the HH-suite binaries are compiled using the most recent supported instruction set on the computer used for compiling.
 
 However, you may limit the used instruction set to SSE2 with the cmake
 compile flag `-DHAVE_SSE2=1`. The precompiled standard binaries are compiled with this flag.
@@ -318,7 +395,7 @@ sequences can in principle occur in several MSAs. These homologous
 sequences merely serve to contribute evolutionary information to the
 master sequence. As the sequences in this type of database do not cover
 the entire sequence space, they are not suited for iterative searches.
-See section [3.5](#building_dbs) for how to build your own databases.
+See [Building customized databases](#building-customized-databases) for how to build your own databases.
 
 **Note on efficiency**: Always try to keep the HHsuite
 databases on a local SSD drive of the computer running HHblits/HHsearch,
@@ -523,8 +600,7 @@ Instead, we could directly perform two search iterations starting from
 hhblits -cpu 4 -i data/query.seq -d databases/uniclust30_2018_08/uniclust30_2018_08 -oa3m query.a3m -n 2 
 ```
 
-See section [2 vs 1+1]](#2_vs_1+1) for an explanation why the
-results can be slightly different.
+See [Why do I get different results when I perform 2 and 1+1 iterations with HHblits?](#why-do-i-get-different-results-when-i-perform-2-and-11-iterations-with-hhblits) for an explanation why the results can be slightly different.
 
 In practice, it is recommended to use between 1 and 4 iterations for
 building MSAs, depending on the trade-off between reliability and
@@ -754,7 +830,7 @@ sections of the resulting MSA may be non-homologous to the original
 query sequence. This risk of homologous overextension is greatly reduced
 in HHblits in comparison to PSI-BLAST, because fewer iterations are
 usually necessary for HHblits and because HHblits uses the Maximum
-Accuracy alignment algorithm (see section [MAC](#MAC)), which is much
+Accuracy alignment algorithm (see [What does the maximum accuracy alignment algorithm do?](#what-does-the-maximum-accuracy-alignment-algorithm-do)), which is much
 less prone to overextend alignments than the Smith-Waterman/Viterbi
 algorithm used by most other programs including PSI-BLAST. Still, in
 important cases it is worth to visually check the MSAs of the query and
@@ -883,14 +959,16 @@ First, download the entire PDB database from
 cif file format (this is the successor of the pdb file format) by
 executing
 
-    $ rsync --progress -rlpt -v -z --port=33444 rsync.wwpdb.org::ftp/data/structures/
-    divided/mmCIF <cif_dir>
+```
+rsync --progress -rlpt -v -z --port=33444 rsync.wwpdb.org::ftp/data/structures/divided/mmCIF <cif_dir>
+```
 
 and unzip the files into a single directory `<all_cifs>`. Then, run
-`cif2fasta.py` by
-    typing
+`cif2fasta.py` by typing
 
-    $ python3 cif2fasta.py -i <all_cifs> -o pdb100.fas -c <num_cores> -p pdb_filter.dat
+```
+python3 cif2fasta.py -i <all_cifs> -o pdb100.fas -c <num_cores> -p pdb_filter.dat
+```
 
 The script scans the folder `<all_cifs>` for files with the suffix
 `*.cif` and write each sequence and its associated chain identifier
@@ -910,9 +988,11 @@ representative sequences with `pdbfilter.py`. To cluster the sequences
 of `pdb100.fas` at a sequence identity of `X` and a coverage of `Y` run
 MMseqs2 using these options.
 
-    $ mmseqs createdb pdb100.fas <clu_dir>/pdb100
-    $ mmseqs cluster <clu_dir>/pdb100 <clu_dir>/pdbXX_clu /tmp/clustering -c Y --min-seq-id X
-    $ mmseqs createtsv <clu_dir>/pdb100 <clu_dir>/pdb100 <clu_dir>/pdbXX_clu <clu_dir>/pdbXX_clu.tsv
+```
+mmseqs createdb pdb100.fas <clu_dir>/pdb100
+mmseqs cluster <clu_dir>/pdb100 <clu_dir>/pdbXX_clu /tmp/clustering -c Y --min-seq-id X
+mmseqs createtsv <clu_dir>/pdb100 <clu_dir>/pdb100 <clu_dir>/pdbXX_clu <clu_dir>/pdbXX_clu.tsv
+```
 
 MMseqs2 yields a tab separated file `pdbXX_clu.tsv` which contains cluster
 assignments for all sequences. Representative sequences are selected by
@@ -920,8 +1000,9 @@ assignments for all sequences. Representative sequences are selected by
 identifying the ones having either the highest resolution
 `A`, the largest R-free value or the largest "completeness".
 
-    $ python3 pdbfilter.py pdb100.fas pdbXX_clu.tsv pdb_filter.dat pdbXX.fas 
-    -i pdb70_to_include.dat -r pdb70_to_remove.dat
+```
+python3 pdbfilter.py pdb100.fas pdbXX_clu.tsv pdb_filter.dat pdbXX.fas -i pdb70_to_include.dat -r pdb70_to_remove.dat
+```
 
 `pdbfilter.py` takes the original fasta file (`pdb100.fas`) and the
 annotation file `pdb_filter.dat` which both were created by
@@ -948,20 +1029,21 @@ are still in the ffdata file. This way HHblits and HHsuite won’t be able
 to use them. If you want to get rid of them in the ffdata file you may
 re-optimize the databases.
 
-    $ ffindex_build -as <db>_cs219_ordered.ff{data,index} \\
-        -i <db>_cs219.ffindex -d <db>_cs219.ffdata
-    $ mv <db>_c219_ordered.ffindex <db>_cs219.ffindex
-    $ mv <db>_cs219_ordered.ffdata <db>_cs219.ffdata
-    
-    $ sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
-    
-    $ ffindex_order sorting.dat <db>_hhm.ff{data,index} <db>_hhm_ordered.ff{data,index}
-    $ mv <db>_hhm_ordered.ffindex <db>_hhm.ffindex
-    $ mv <db>_hhm_ordered.ffdata <db>_hhm.ffdata
-    
-    $ ffindex_order sorting.dat <db>_a3m.ff{data,index} <db>_a3m_ordered.ff{data,index}
-    $ mv <db>_a3m_ordered.ffindex <db>_a3m.ffindex
-    $ mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
+```
+ffindex_build -as <db>_cs219_ordered.ff{data,index} -i <db>_cs219.ffindex -d <db>_cs219.ffdata
+mv <db>_c219_ordered.ffindex <db>_cs219.ffindex
+mv <db>_cs219_ordered.ffdata <db>_cs219.ffdata
+
+sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
+
+ffindex_order sorting.dat <db>_hhm.ff{data,index} <db>_hhm_ordered.ff{data,index}
+mv <db>_hhm_ordered.ffindex <db>_hhm.ffindex
+mv <db>_hhm_ordered.ffdata <db>_hhm.ffdata
+
+ffindex_order sorting.dat <db>_a3m.ff{data,index} <db>_a3m_ordered.ff{data,index}
+mv <db>_a3m_ordered.ffindex <db>_a3m.ffindex
+mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
+```
 
 If you want to check your HHsuite database you may run:
 
@@ -1180,8 +1262,10 @@ parameter is automatically set to 0 in order to produce global
 alignments. In other words, both following two commands will give global
 alignments:
 
-    $ hhsearch -i <query> -d <db> -realign -mact 0
-    $ hhsearch -i <query> -d <db> -realign -global
+```
+hhsearch -i <query> -d <db> -realign -mact 0
+hhsearch -i <query> -d <db> -realign -global
+```
 
 The first version uses *local* Viterbi to search and then uses MAC to
 realign the proteins globally (since mact is 0) on a *local* posterior
@@ -1213,9 +1297,11 @@ subalignment `Ali_M(i)` is exp of the average sequence entropy over
 all columns of the subalignment. Hence, `Neff_M` is bounded by 0 from
 below and 20 from above. In practice, it is bounded by the entropy of a
 column with background amino acid distribution `f_a`:
+
 ```
-\(N_\mathrm{eff} < \sum_{a=1}^{20} f_a \log f_a \approx 16\)
+N_eff < sum_(a=1)^20 f_a*log(f_a) ≈ 16
 ```
+
 Similarly, `Neff_I(i)` gives the diversity of the subalignment `Ali_I(i)` of all
 sequences that have an insert at position `i`, and `Neff_D(i)` refers
 to the diversity of subaligment `Ali_D(i)` of all sequences that have
@@ -1294,13 +1380,13 @@ positions, since pseudocounts are basically mutations that are added to
 the observed counts in the training sequences to generalize to more
 remotely related sequences. In HHsuite, the more diverse the sequence
 neighborhood around a match state column `i` is, as measured by the
-number of effective sequences `Neff_M(i)` (see subsection [4.7](#Neff)),
+number of effective sequences `Neff_M(i)` (see [How is the MSA diversity Neff calculated?](#how-is-the-msa-diversity-neff-calculated)),
 the fewer pseudocounts are added. By manually increasing `Neff_M(i)` for
 a match state column you increase the assumed conservation of this
 position in the protein. The `Neff_M(i)` values are found in the
 hhm-formatted HMM model files in the eighth column of the second line of
-each match state block in units of 0.001 (see subsection
-[6.2](#hhmformat)). You could, for example, simply increase `Neff_M(i)`
+each match state block in units of 0.001 (see [HHsearch/HHblits model format](#hhsearchhhblits-model-format-hhm-format)).
+You could, for example, simply increase `Neff_M(i)`
 values by a factor of two for important, conserved positions. Setting
 `Neff_M(i)` to 99999 will reduce pseudocounts to effectively zero. A
 word of caution is advised: HMMs built from a diverse set of training
@@ -1340,13 +1426,17 @@ files are packed into two files, `<db>_a3m.ffdata` and
 easy to extract from the packed files. For example, to dump
 `d1aa7a_.a3m` in `scop70` to standard output, type
 
-    $ ffindex_get scop70_a3m.ffdata scop70_a3m.ffindex d1aa7a_.a3m
+```
+ffindex_get scop70_a3m.ffdata scop70_a3m.ffindex d1aa7a_.a3m
+```
 
 You may write the extracted file to a separate file by appending `'>
 d1aa7a_.a3m'` to the above command. If you want to extract all files in
 the ffindex data structures to directory `tmp/scop70`, type
 
-    $ ffindex_unpack scop70_a3m.ffdata scop70_a3m.ffindex tmp/scop70/ .
+```
+ffindex_unpack scop70_a3m.ffdata scop70_a3m.ffindex tmp/scop70/ .
+```
 
 ## How can I build my own UniProt database for HHblits?
 The procedure to cluster the nr or UniProt databases is more complicated
@@ -1443,13 +1533,14 @@ state file into memory for prefiltering. For Viterbi HMM-HMM
 alignment it needs about:
 
 ```
-\[\textrm{Memory Viterbi} = \textrm{Query\_length} \times \textrm{max\_db\_seq\_length} \times (\textrm{num\_threads}+1) \times 5 \textrm{B} \,.\]
+Memory Viterbi = Query_length * max_db_seq_length * (num_threads+1) * 5 byte 
 ```
 
 Here, `num_threads` is the number of threads specified with option `-cpu
 <int>`. For realignment, HHblits needs in addition:
+
 ```
-\[\textrm{Memory Realing} = \textrm{Query\_length} \times \textrm{max\_db\_seq\_length} \times (\textrm{num\_threads}+1) \times 8 \textrm{B} \,,\]
+Memory Realign = Query_length * max_db_seq_length * (num_threads+1) * 8 byte 
 ```
 
 But the amount of memory for realignment can be limited using the
@@ -1457,11 +1548,13 @@ But the amount of memory for realignment can be limited using the
 longest sequences. Under Linux, you can check your memory limit settings
 using `ulimit -a`. Make sure you have at least 4GB per thread. Try
 
-    $ ulimit -m 4000000 -v 4000000 -s 8192 -f 4000000
+```
+ulimit -m 4000000 -v 4000000 -s 8192 -f 4000000
+```
 
 Also try using `-cpu 1 -maxmem 1` to reduce memory requirements. If it
 still does not work, follow the tipps in subsection
-[\[report-bug\]](#report-bug) to report your problems to us.
+[How do I report a bug?](#how-do-i-report-a-bug) to report your problems to us.
 
 ## I obtain different results for the same query sequence on the web server and on my local version using HHblits and HHsearch.
 
@@ -1482,6 +1575,7 @@ still does not work, follow the tipps in subsection
 
 ## I find an alignment of my query and a template with the exact same sequence, but they are aligned incorrectly.
 I find a gap inserted at residue position 92 in query and position 99 in
+
 ```
 template:
 
@@ -1494,6 +1588,7 @@ T 1gri_A           81 GAFLIRESESAPGDFSLS-VKFGNDVQHFKVLRDGAGKYFLWVVKFNSLNELVDYHRS
 T ss_dssp             TCEEEEECSSSTTCEEEE-EEETTEEEEEEEEECSSSCEESSSCEESSHHHHHHHHHHSCSSSSTTCCCCBCCCCCCCCC
 T ss_pred             CeEEEEECCCCCCCcEEE-EECCCceeEEEEEECCCCcEEEeeEecCCHHHHHHHhhcCCCccccceeccccccccCCce
 ```
+
 The seemingly incorrect alignment is explained by the fact that HHsearch
 / HHblits aligns profile HMMs, not sequences directly. In this example,
 the query and template multiple sequence alignments (MSAs) from which
@@ -1510,69 +1605,47 @@ member sequences being shifted by one positions between positions 92 and
 
 Let’s do a search with the human PIP49/FAM69B protein, for which we
 generated an MSA in `query.a3m` with two iterations of HHblits in
-subsection [3.3](#msa_hhblits):
+[Generating a multiple sequence alignment using HHblits](#generating-a-multiple-sequence-alignment-using-hhblits):
 
-    Search results will be written to query.hhr
-    query.a3m is in A2M, A3M or FASTA format
-    Read query.a3m with 272 sequences
-    Alignment in query.a3m contains 431 match states
-    149 out of 270 sequences passed filter (up to 91% position-dependent max pairwise sequence identity)
-    Effective number of sequences exp(entropy) = 5.2 
-    .................................................. 1000 HMMs searched
-    .................................................. 2000 HMMs searched
-    .................................................. 3000 HMMs searched
-    .................................................. 4000 HMMs searched
-    .................................................. 5000 HMMs searched
-    .................................................. 6000 HMMs searched
-    .................................................. 7000 HMMs searched
-    .................................................. 8000 HMMs searched
-    .................................................. 9000 HMMs searched
-    .................................................. 10000 HMMs searched
-    .................................................. 11000 HMMs searched
-    .................................................. 12000 HMMs searched
-    .................................................. 13000 HMMs searched
-    ....................................
-    Realigning 183 query-template alignments with maximum accuracy (MAC) algorithm ...
-    
-    Query         sp|Q5VUD6|FA69B_HUMAN Protein FAM69B OS=Homo sapiens GN=FAM69B PE=2 SV=3
-    Match_columns 431
-    No_of_seqs    149 out of 272
-    Neff          5.2 
-    Searched_HMMs 13730
-    Date          Wed Jan  4 17:44:24 2012
-    Command       hhsearch -i query.a3m -d /cluster/user/soeding/databases/scop -cpu 18 
-    
-     No Hit                             Prob E-value P-value  Score    SS Cols Query HMM  Template HMM
-      1 d1qpca_ d.144.1.7 (A:) Lymphoc  99.7 4.5E-17 3.2E-21  154.3  10.2   99  203-320    56-157 (272)
-      2 d1jpaa_ d.144.1.7 (A:) ephb2 r  99.7 4.3E-17 3.1E-21  156.8   8.8   99  203-321    75-177 (299)
-      3 d1uwha_ d.144.1.7 (A:) B-Raf k  99.7 5.1E-17 3.7E-21  154.8   7.7  100  203-322    52-154 (276)
-      4 d1opja_ d.144.1.7 (A:) Abelson  99.7 6.2E-17 4.5E-21  154.8   8.3  100  203-321    61-164 (287)
-      5 d1mp8a_ d.144.1.7 (A:) Focal a  99.6 9.9E-17 7.2E-21  151.3   8.6  100  203-322    56-158 (273)
-      6 d1sm2a_ d.144.1.7 (A:) Tyrosin  99.6 1.2E-16 8.8E-21  150.3   8.8   99  203-321    48-150 (263)
-      7 d1u59a_ d.144.1.7 (A:) Tyrosin  99.6 2.4E-16 1.7E-20  150.9   9.5   99  203-321    57-158 (285)
-      8 d1xbba_ d.144.1.7 (A:) Tyrosin  99.6 2.2E-16 1.6E-20  150.2   8.6   97  203-320    56-155 (277)
-      9 d1vjya_ d.144.1.7 (A:) Type I   99.6 2.6E-16 1.9E-20  151.3   8.8   98  204-320    46-156 (303)
-     10 d1mqba_ d.144.1.7 (A:) epha2 r  99.6 4.4E-16 3.2E-20  148.0   8.7  193  203-422    57-272 (283)
-    ...
-     64 d1j7la_ d.144.1.6 (A:) Type II  97.3 0.00014   1E-08   65.0   6.3   33  292-324   184-216 (263)
-     65 d1nd4a_ d.144.1.6 (A:) Aminogl  96.7  0.0012 8.5E-08   58.5   6.6   31  292-322   176-206 (255)
-     66 d1nw1a_ d.144.1.8 (A:) Choline  96.6  0.0011 7.8E-08   63.9   5.8   37  203-239    92-128 (395)
-     67 d2pula1 d.144.1.6 (A:5-396) Me  95.6  0.0071 5.2E-07   58.3   6.4   32  290-322   222-253 (392)
-     68 d1a4pa_ a.39.1.2 (A:) Calcycli  91.7    0.12 8.9E-06   40.0   5.4   62  140-202    18-80  (92)
-     69 d1ksoa_ a.39.1.2 (A:) Calcycli  91.2    0.17 1.2E-05   39.5   5.8   56  147-203    28-83  (93)
-     70 d1e8aa_ a.39.1.2 (A:) Calcycli  90.5    0.23 1.7E-05   38.3   6.0   56  147-203    27-82  (87)
-    ...
-    175 d1qxpa2 a.39.1.8 (A:515-702) C  23.7      29  0.0021   28.8   3.8   49  137-197    69-118 (188)
-    176 d1tuza_ a.39.1.7 (A:) Diacylgl  23.5      55   0.004   25.3   5.3   55  143-201    44-106 (118)
-    177 d1ggwa_ a.39.1.5 (A:) Cdc4p {F  23.1      26  0.0019   27.0   3.2   66  129-197    35-101 (140)
-    178 d1topa_ a.39.1.5 (A:) Troponin  22.8      72  0.0052   24.5   6.0   58  140-199    65-123 (162)
-    179 d1otfa_ d.80.1.1 (A:) 4-oxaloc  22.5      66  0.0048   21.5   5.0   40  267-306    12-53  (59)
-    180 d1oqpa_ a.39.1.5 (A:) Caltract  22.2      32  0.0023   24.0   3.2   32  165-197     3-34  (77)
-    181 d1df0a1 a.39.1.8 (A:515-700) C  21.7      43  0.0032   27.0   4.5   51  137-199    67-118 (186)
-    182 d1zfsa1 a.39.1.2 (A:1-93) Calc  21.1      41   0.003   24.6   3.8   30  170-199     8-38  (93)
-    183 d1snla_ a.39.1.7 (A:) Nucleobi  20.9      23  0.0016   26.2   2.2   24  174-197    18-41  (99)
-    
-    Done
+```
+Query         sp|Q5VUD6|FA69B_HUMAN Protein FAM69B OS=Homo sapiens GN=FAM69B PE=2 SV=3
+Match_columns 431
+No_of_seqs    149 out of 272
+Neff          5.2 
+Searched_HMMs 13730
+Date          Wed Jan  4 17:44:24 2012
+Command       hhsearch -i query.a3m -d /cluster/user/soeding/databases/scop -cpu 18 
+
+ No Hit                             Prob E-value P-value  Score    SS Cols Query HMM  Template HMM
+  1 d1qpca_ d.144.1.7 (A:) Lymphoc  99.7 4.5E-17 3.2E-21  154.3  10.2   99  203-320    56-157 (272)
+  2 d1jpaa_ d.144.1.7 (A:) ephb2 r  99.7 4.3E-17 3.1E-21  156.8   8.8   99  203-321    75-177 (299)
+  3 d1uwha_ d.144.1.7 (A:) B-Raf k  99.7 5.1E-17 3.7E-21  154.8   7.7  100  203-322    52-154 (276)
+  4 d1opja_ d.144.1.7 (A:) Abelson  99.7 6.2E-17 4.5E-21  154.8   8.3  100  203-321    61-164 (287)
+  5 d1mp8a_ d.144.1.7 (A:) Focal a  99.6 9.9E-17 7.2E-21  151.3   8.6  100  203-322    56-158 (273)
+  6 d1sm2a_ d.144.1.7 (A:) Tyrosin  99.6 1.2E-16 8.8E-21  150.3   8.8   99  203-321    48-150 (263)
+  7 d1u59a_ d.144.1.7 (A:) Tyrosin  99.6 2.4E-16 1.7E-20  150.9   9.5   99  203-321    57-158 (285)
+  8 d1xbba_ d.144.1.7 (A:) Tyrosin  99.6 2.2E-16 1.6E-20  150.2   8.6   97  203-320    56-155 (277)
+  9 d1vjya_ d.144.1.7 (A:) Type I   99.6 2.6E-16 1.9E-20  151.3   8.8   98  204-320    46-156 (303)
+ 10 d1mqba_ d.144.1.7 (A:) epha2 r  99.6 4.4E-16 3.2E-20  148.0   8.7  193  203-422    57-272 (283)
+...
+ 64 d1j7la_ d.144.1.6 (A:) Type II  97.3 0.00014   1E-08   65.0   6.3   33  292-324   184-216 (263)
+ 65 d1nd4a_ d.144.1.6 (A:) Aminogl  96.7  0.0012 8.5E-08   58.5   6.6   31  292-322   176-206 (255)
+ 66 d1nw1a_ d.144.1.8 (A:) Choline  96.6  0.0011 7.8E-08   63.9   5.8   37  203-239    92-128 (395)
+ 67 d2pula1 d.144.1.6 (A:5-396) Me  95.6  0.0071 5.2E-07   58.3   6.4   32  290-322   222-253 (392)
+ 68 d1a4pa_ a.39.1.2 (A:) Calcycli  91.7    0.12 8.9E-06   40.0   5.4   62  140-202    18-80  (92)
+ 69 d1ksoa_ a.39.1.2 (A:) Calcycli  91.2    0.17 1.2E-05   39.5   5.8   56  147-203    28-83  (93)
+ 70 d1e8aa_ a.39.1.2 (A:) Calcycli  90.5    0.23 1.7E-05   38.3   6.0   56  147-203    27-82  (87)
+...
+175 d1qxpa2 a.39.1.8 (A:515-702) C  23.7      29  0.0021   28.8   3.8   49  137-197    69-118 (188)
+176 d1tuza_ a.39.1.7 (A:) Diacylgl  23.5      55   0.004   25.3   5.3   55  143-201    44-106 (118)
+177 d1ggwa_ a.39.1.5 (A:) Cdc4p {F  23.1      26  0.0019   27.0   3.2   66  129-197    35-101 (140)
+178 d1topa_ a.39.1.5 (A:) Troponin  22.8      72  0.0052   24.5   6.0   58  140-199    65-123 (162)
+179 d1otfa_ d.80.1.1 (A:) 4-oxaloc  22.5      66  0.0048   21.5   5.0   40  267-306    12-53  (59)
+180 d1oqpa_ a.39.1.5 (A:) Caltract  22.2      32  0.0023   24.0   3.2   32  165-197     3-34  (77)
+181 d1df0a1 a.39.1.8 (A:515-700) C  21.7      43  0.0032   27.0   4.5   51  137-199    67-118 (186)
+182 d1zfsa1 a.39.1.2 (A:1-93) Calc  21.1      41   0.003   24.6   3.8   30  170-199     8-38  (93)
+183 d1snla_ a.39.1.7 (A:) Nucleobi  20.9      23  0.0016   26.2   2.2   24  174-197    18-41  (99)
+``` 
 
 The summary hit list that is written to the screen shows the best hits
 from the database, ordered by the probability of being a true positive
@@ -1634,19 +1707,21 @@ the database HMM.
 The output file d1bpya1.hhr contains the same hit list plus the pairwise
 HMM alignments. One example is give here:
 
-    No 68 
-    >d1a4pa_ a.39.1.2 (A:) Calcyclin (S100) {Human (Homo sapiens), P11 s100a10, calpactin [TaxId: 9606]}
-    Probab=91.65  E-value=0.12  Score=40.00  Aligned_cols=62  Identities=16%  Similarity=0.149  Sum_probs=42.0
-    
-    Q ss_pred             ccCCCCCCcHHHHHHHHHHHHHhhcccCccHHHHHHHHHhhhhccCCCCcCHHHHHHH-HHHHH
-    Q sp|Q5VUD6|FA69  140 FDKPTRGTSIKEFREMTLSFLKANLGDLPSLPALVGQVLLMADFNKDNRVSLAEAKSV-WALLQ  202 (431)
-    Q Consensus       140 ~d~p~~g~s~~eF~emv~~~i~~~lg~~~~l~~L~~~~~~~~d~nk~g~vs~~e~~sl-waLlq  202 (431)
-                          ||+..-..|.+||.+++.......++.+.+ ...+..++..+|.|+||+|++.|...+ ..|..
-    T Consensus        18 yd~ddG~is~~El~~~l~~~~~~~~~~~~~-~~~v~~~~~~~D~n~DG~I~F~EF~~li~~l~~   80 (92)
-    T d1a4pa_          18 FAGDKGYLTKEDLRVLMEKEFPGFLENQKD-PLAVDKIMKDLDQCRDGKVGFQSFFSLIAGLTI   80 (92)
-    T ss_dssp             HHGGGCSBCHHHHHHHHHHHCHHHHHHSCC-TTHHHHHHHHHCTTSSSCBCHHHHHHHHHHHHH
-    T ss_pred             HcCCCCEEcHHHHHHHHHHhccccccccCC-HHHHHHHHHHHhCCCCCCCcHHHHHHHHHHHHH
-    Confidence            444433449999999998876655554332 234566677899999999999997544 44443
+```
+No 68 
+>d1a4pa_ a.39.1.2 (A:) Calcyclin (S100) {Human (Homo sapiens), P11 s100a10, calpactin [TaxId: 9606]}
+Probab=91.65  E-value=0.12  Score=40.00  Aligned_cols=62  Identities=16%  Similarity=0.149  Sum_probs=42.0
+
+Q ss_pred             ccCCCCCCcHHHHHHHHHHHHHhhcccCccHHHHHHHHHhhhhccCCCCcCHHHHHHH-HHHHH
+Q sp|Q5VUD6|FA69  140 FDKPTRGTSIKEFREMTLSFLKANLGDLPSLPALVGQVLLMADFNKDNRVSLAEAKSV-WALLQ  202 (431)
+Q Consensus       140 ~d~p~~g~s~~eF~emv~~~i~~~lg~~~~l~~L~~~~~~~~d~nk~g~vs~~e~~sl-waLlq  202 (431)
+                      ||+..-..|.+||.+++.......++.+.+ ...+..++..+|.|+||+|++.|...+ ..|..
+T Consensus        18 yd~ddG~is~~El~~~l~~~~~~~~~~~~~-~~~v~~~~~~~D~n~DG~I~F~EF~~li~~l~~   80 (92)
+T d1a4pa_          18 FAGDKGYLTKEDLRVLMEKEFPGFLENQKD-PLAVDKIMKDLDQCRDGKVGFQSFFSLIAGLTI   80 (92)
+T ss_dssp             HHGGGCSBCHHHHHHHHHHHCHHHHHHSCC-TTHHHHHHHHHCTTSSSCBCHHHHHHHHHHHHH
+T ss_pred             HcCCCCEEcHHHHHHHHHHhccccccccCC-HHHHHHHHHHHhCCCCCCCcHHHHHHHHHHHHH
+Confidence            444433449999999998876655554332 234566677899999999999997544 44443
+```
 
 This alignment shows an EF hand embedded in a kinase domain in
 PIP49/FAM69B. The first line, which begins with with a `>`, contains
@@ -1698,8 +1773,9 @@ written as lower case letters, where gaps are included in the fraction
 counts. More precisely, when the gap-corrected amino acid fraction
 
 ```
-\[p_i(a)*N_\mathrm{eff}(i)/(N_\mathrm{eff}+1)\]
+p_i(a) * N_eff(i)/(N_eff + 1)
 ```
+
  is above 0.6 (0.4) an upper (lower) case letter is used for amino acid a. Here, `p_i(a)` is
 the emission probability for a in column i, `N_eff` is the
 effective number of sequences in the entire multiple alignment (between
@@ -1714,11 +1790,11 @@ template amino acid distributions. It gives a valuable indication for
 the alignment quality.
 
 ``` 
-  = : column score below -1.5
-  - : column score between -1.5 and -0.5
-  . : column score between -0.5 and +0.5
-  + : column score between +0.5 and +1.5
-  | : column score above   +1.5
+= : column score below -1.5
+- : column score between -1.5 and -0.5
+. : column score between -0.5 and +0.5
++ : column score between +0.5 and +1.5
+| : column score above   +1.5
 ```
 
 A unit of column score corresponds approximately to 0.6 bits. From the
@@ -1729,10 +1805,12 @@ better than zero per residue and is therefore not very reliable.
 
 After the template block, which consists of the following lines,
 
-    T Consensus:    the template alignment consensus sequence
-    T <T_name>:     the template domain sequence
-    T ss_dssp:      the template secondary structure as determined by DSSP (when available)
-    T ss_pred:      the template secondary structure as predicted by PSIPRED (when available)
+```
+T Consensus:    the template alignment consensus sequence
+T <T_name>:     the template domain sequence
+T ss_dssp:      the template secondary structure as determined by DSSP (when available)
+T ss_pred:      the template secondary structure as predicted by PSIPRED (when available)
+```
 
 The last line in the block (Confidence) reports the
 reliability of the pairwise query-template alignment. The confidence
@@ -1772,26 +1850,28 @@ reformat.pl test.sto test.fas
 
 ### Example for aligned FASTA format:
 
-    >d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
-    PPDHLWVHQEGIYRDEYQRTWVAVVEE--E--T--SF---------LR----------ARVQQIQVPLG-------DAARPSHLLTS-----QL
-    >gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
-    HPNRLWIWEKHVYLDEFRRSWLPVVIK--S--N--EK---------FQ----------VILRQEDVTLG-------EAMSPSQLVPY-----EL
-    >gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
-    PPRFLVCTRDDIYEDENGRQWVVAKVE--T--S--RSpygsrietcIT----------VHLQHMTTIPQ-------EPTPQQPINNN-----SL
-    >gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
-    HPDRLWAWEKFVYLDEKQHAWLPLTIEikD--R--LQ---------LR----------VLLRREDVVLG-------RPMTPTQIGPS-----LL
-    >gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
-    ----------GIYEDEHHRVWIAVNVE--T--S--HS---------SHgnrietcvt-VHLQHMTTLPQ-------EPTPQQPINNN-----SL
-    >gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
-    LPVYLVSVRLGIYEDEHHRVWIVANVE--TshS--SH---------GN----------RRRTHVTVHLW-------KLIPQQVIPFNplnydFL
-    >gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
-    -PDRLWLWEKHVYLDEFRRSWLPIVIK--S--N--GK---------FQ----------VIMRQKDVILG-------DSMTPSQLVPY-----EL
-    >gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
-    -PHILTLRTHGIYEDEHHRLWVVLDLQ--A--ShlSF---------SN----------RLLIYLTVYLQqgvafplESTPPSPMNLN-----GL
-    >gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
-    PPCFLVCTRDDIYEDEHGRQWVAAKVE--T--S--SH---------SPycskietcvtVHLWQMTTLFQ-------EPSPDSLKTFN-----FL
-    >gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
-    ---------PGFYEDEHHRLWMVAKLE--T--C--SH---------SPycnkietcvtVHLWQMTRYPQ-------EPAPYNPMNYN-----FL
+```
+>d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
+PPDHLWVHQEGIYRDEYQRTWVAVVEE--E--T--SF---------LR----------ARVQQIQVPLG-------DAARPSHLLTS-----QL
+>gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
+HPNRLWIWEKHVYLDEFRRSWLPVVIK--S--N--EK---------FQ----------VILRQEDVTLG-------EAMSPSQLVPY-----EL
+>gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
+PPRFLVCTRDDIYEDENGRQWVVAKVE--T--S--RSpygsrietcIT----------VHLQHMTTIPQ-------EPTPQQPINNN-----SL
+>gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
+HPDRLWAWEKFVYLDEKQHAWLPLTIEikD--R--LQ---------LR----------VLLRREDVVLG-------RPMTPTQIGPS-----LL
+>gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
+----------GIYEDEHHRVWIAVNVE--T--S--HS---------SHgnrietcvt-VHLQHMTTLPQ-------EPTPQQPINNN-----SL
+>gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
+LPVYLVSVRLGIYEDEHHRVWIVANVE--TshS--SH---------GN----------RRRTHVTVHLW-------KLIPQQVIPFNplnydFL
+>gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
+-PDRLWLWEKHVYLDEFRRSWLPIVIK--S--N--GK---------FQ----------VIMRQKDVILG-------DSMTPSQLVPY-----EL
+>gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
+-PHILTLRTHGIYEDEHHRLWVVLDLQ--A--ShlSF---------SN----------RLLIYLTVYLQqgvafplESTPPSPMNLN-----GL
+>gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
+PPCFLVCTRDDIYEDEHGRQWVAAKVE--T--S--SH---------SPycskietcvtVHLWQMTTLFQ-------EPSPDSLKTFN-----FL
+>gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
+---------PGFYEDEHHRLWMVAKLE--T--C--SH---------SPycnkietcvtVHLWQMTRYPQ-------EPAPYNPMNYN-----FL
+```
 
 The sequence name and its description must be contained in a single name
 line beginning with the `>` symbol and followed directly by the
@@ -1803,26 +1883,28 @@ of the multiple alignment.
 
 ### The same alignment in A2M format looks like this:
 
-    >d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
-    PPDHLWVHQEGIYRDEYQRTWVAVVEE..E..T..SF.........LR..........ARVQQIQVPLG.......DAARPSHLLTS.....QL
-    >gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
-    HPNRLWIWEKHVYLDEFRRSWLPVVIK..S..N..EK.........FQ..........VILRQEDVTLG.......EAMSPSQLVPY.....EL
-    >gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
-    PPRFLVCTRDDIYEDENGRQWVVAKVE..T..S..RSpygsrietcIT..........VHLQHMTTIPQ.......EPTPQQPINNN.....SL
-    >gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
-    HPDRLWAWEKFVYLDEKQHAWLPLTIEikD..R..LQ.........LR..........VLLRREDVVLG.......RPMTPTQIGPS.....LL
-    >gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
-    ----------GIYEDEHHRVWIAVNVE..T..S..HS.........SHgnrietcvt.VHLQHMTTLPQ.......EPTPQQPINNN.....SL
-    >gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
-    LPVYLVSVRLGIYEDEHHRVWIVANVE..TshS..SH.........GN..........RRRTHVTVHLW.......KLIPQQVIPFNplnydFL
-    >gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
-    -PDRLWLWEKHVYLDEFRRSWLPIVIK..S..N..GK.........FQ..........VIMRQKDVILG.......DSMTPSQLVPY.....EL
-    >gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
-    -PHILTLRTHGIYEDEHHRLWVVLDLQ..A..ShlSF.........SN..........RLLIYLTVYLQqgvafplESTPPSPMNLN.....GL
-    >gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
-    PPCFLVCTRDDIYEDEHGRQWVAAKVE..T..S..SH.........SPycskietcvtVHLWQMTTLFQ.......EPSPDSLKTFN.....FL
-    >gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
-    ---------PGFYEDEHHRLWMVAKLE..T..C..SH.........SPycnkietcvtVHLWQMTRYPQ.......EPAPYNPMNYN.....FL
+```
+>d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
+PPDHLWVHQEGIYRDEYQRTWVAVVEE..E..T..SF.........LR..........ARVQQIQVPLG.......DAARPSHLLTS.....QL
+>gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
+HPNRLWIWEKHVYLDEFRRSWLPVVIK..S..N..EK.........FQ..........VILRQEDVTLG.......EAMSPSQLVPY.....EL
+>gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
+PPRFLVCTRDDIYEDENGRQWVVAKVE..T..S..RSpygsrietcIT..........VHLQHMTTIPQ.......EPTPQQPINNN.....SL
+>gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
+HPDRLWAWEKFVYLDEKQHAWLPLTIEikD..R..LQ.........LR..........VLLRREDVVLG.......RPMTPTQIGPS.....LL
+>gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
+----------GIYEDEHHRVWIAVNVE..T..S..HS.........SHgnrietcvt.VHLQHMTTLPQ.......EPTPQQPINNN.....SL
+>gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
+LPVYLVSVRLGIYEDEHHRVWIVANVE..TshS..SH.........GN..........RRRTHVTVHLW.......KLIPQQVIPFNplnydFL
+>gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
+-PDRLWLWEKHVYLDEFRRSWLPIVIK..S..N..GK.........FQ..........VIMRQKDVILG.......DSMTPSQLVPY.....EL
+>gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
+-PHILTLRTHGIYEDEHHRLWVVLDLQ..A..ShlSF.........SN..........RLLIYLTVYLQqgvafplESTPPSPMNLN.....GL
+>gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
+PPCFLVCTRDDIYEDEHGRQWVAAKVE..T..S..SH.........SPycskietcvtVHLWQMTTLFQ.......EPSPDSLKTFN.....FL
+>gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
+---------PGFYEDEHHRLWMVAKLE..T..C..SH.........SPycnkietcvtVHLWQMTRYPQ.......EPAPYNPMNYN.....FL
+```
 
 A2M format is derived from aligned FASTA format. It looks very similar,
 but it distinguishes between match/delete columns and insert columns.
@@ -1836,26 +1918,28 @@ below).
 
 ### The same alignment in A3M:
 
-    >d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
-    PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQL
-    >gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
-    HPNRLWIWEKHVYLDEFRRSWLPVVIKSNEKFQVILRQEDVTLGEAMSPSQLVPYEL
-    >gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
-    PPRFLVCTRDDIYEDENGRQWVVAKVETSRSpygsrietcITVHLQHMTTIPQEPTPQQPINNNSL
-    >gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
-    HPDRLWAWEKFVYLDEKQHAWLPLTIEikDRLQLRVLLRREDVVLGRPMTPTQIGPSLL
-    >gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
-    ----------GIYEDEHHRVWIAVNVETSHSSHgnrietcvtVHLQHMTTLPQEPTPQQPINNNSL
-    >gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
-    LPVYLVSVRLGIYEDEHHRVWIVANVETshSSHGNRRRTHVTVHLWKLIPQQVIPFNplnydFL
-    >gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
-    -PDRLWLWEKHVYLDEFRRSWLPIVIKSNGKFQVIMRQKDVILGDSMTPSQLVPYEL
-    >gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
-    -PHILTLRTHGIYEDEHHRLWVVLDLQAShlSFSNRLLIYLTVYLQqgvafplESTPPSPMNLNGL
-    >gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
-    PPCFLVCTRDDIYEDEHGRQWVAAKVETSSHSPycskietcvtVHLWQMTTLFQEPSPDSLKTFNFL
-    >gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
-    ---------PGFYEDEHHRLWMVAKLETCSHSPycnkietcvtVHLWQMTRYPQEPAPYNPMNYNFL
+```
+>d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
+PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQL
+>gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
+HPNRLWIWEKHVYLDEFRRSWLPVVIKSNEKFQVILRQEDVTLGEAMSPSQLVPYEL
+>gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
+PPRFLVCTRDDIYEDENGRQWVVAKVETSRSpygsrietcITVHLQHMTTIPQEPTPQQPINNNSL
+>gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
+HPDRLWAWEKFVYLDEKQHAWLPLTIEikDRLQLRVLLRREDVVLGRPMTPTQIGPSLL
+>gi|7305561|ref|NP_038804.1|:(7-103) T-cell leukemia/lymphoma 1B, 5 [Mus musculus]
+----------GIYEDEHHRVWIAVNVETSHSSHgnrietcvtVHLQHMTTLPQEPTPQQPINNNSL
+>gi|7305553|ref|NP_038801.1|:(5-103) T-cell leukemia/lymphoma 1B, 1 [Mus musculus]
+LPVYLVSVRLGIYEDEHHRVWIVANVETshSSHGNRRRTHVTVHLWKLIPQQVIPFNplnydFL
+>gi|27668591|ref|XP_234504.1|:(7-103) similar to Chain A, Crystal Structure Of Murine Tcl1
+-PDRLWLWEKHVYLDEFRRSWLPIVIKSNGKFQVIMRQKDVILGDSMTPSQLVPYEL
+>gi|27668589|ref|XP_234503.1|:(9-91) similar to T-cell leukemia/lymphoma 1B, 5;
+-PHILTLRTHGIYEDEHHRLWVVLDLQAShlSFSNRLLIYLTVYLQqgvafplESTPPSPMNLNGL
+>gi|7305559|ref|NP_038802.1|:(8-102) T-cell leukemia/lymphoma 1B, 4 [Mus musculus] 
+PPCFLVCTRDDIYEDEHGRQWVAAKVETSSHSPycskietcvtVHLWQMTTLFQEPSPDSLKTFNFL
+>gi|7305555|ref|NP_038803.1|:(9-102) T-cell leukemia/lymphoma 1B, 2 [Mus musculus]
+---------PGFYEDEHHRLWMVAKLETCSHSPycnkietcvtVHLWQMTRYPQEPAPYNPMNYNFL
+```
 
 The A3M format is a condensed version of A2M format. It is obtained by
 omitting all `.` symbols from A2M format. Hence residues emitted by
@@ -1880,24 +1964,26 @@ The alignments read in by HHblits, HHsearch or HHmake can also contain
 secondary structure information. This information can be included in
 sequences with special names, like in this A3M file:
 
-    >ss_dssp
-    CCSEEEEEETTEEEETTSCEEEEEEEECSSCEEEEEECCCCCCCSCCCHHHHTTCSSCSEEEEETTTEEEETTSC
-    >aa_dssp
-    PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
-    >aa_pred 
-    PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
-    >ss_pred 
-    CCCEEEEECCCEECCCCCEEEEEEEEECCCCCCEEEEEEECCCCCCCCCCCCCCCCCCCEEEECCCCCEECCCCC
-    >ss_conf 
-    987689961870104587078999970578640132153103788788777774424614787217702035631
-    >d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
-    PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
-    >gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
-    HPNRLWIWEKHVYLDEFRRSWLPVVIKSNEKFQVILRQEDVTLGEAMSPSQLVPYELPLMWQLYPKDRYRSCDSM
-    >gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
-    PPRFLVCTRDDIYEDENGRQWVVAKVETSRSpygsrietcITVHLQHMTTIPQEPTPQQPINNNSLPTMWRLESMNTYTGTDGT
-    >gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
-    HPDRLWAWEKFVYLDEKQHAWLPLTIEikDRLQLRVLLRREDVVLGRPMTPTQIGPSLLPIMWQLYPDGRYRSSDSS
+```
+>ss_dssp
+CCSEEEEEETTEEEETTSCEEEEEEEECSSCEEEEEECCCCCCCSCCCHHHHTTCSSCSEEEEETTTEEEETTSC
+>aa_dssp
+PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
+>aa_pred 
+PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
+>ss_pred 
+CCCEEEEECCCEECCCCCEEEEEEEEECCCCCCEEEEEEECCCCCCCCCCCCCCCCCCCEEEECCCCCEECCCCC
+>ss_conf 
+987689961870104587078999970578640132153103788788777774424614787217702035631
+>d1a1x__ b.63.1.1 (-) p13-MTCP1 {Human (Homo sapiens)}
+PPDHLWVHQEGIYRDEYQRTWVAVVEEETSFLRARVQQIQVPLGDAARPSHLLTSQLPLMWQLYPEERYMDNNSR
+>gi|6678257|ref|NP_033363.1|:(7-103) T-cell lymphoma breakpoint 1 [Mus musculus]
+HPNRLWIWEKHVYLDEFRRSWLPVVIKSNEKFQVILRQEDVTLGEAMSPSQLVPYELPLMWQLYPKDRYRSCDSM
+>gi|7305557|ref|NP_038800.1|:(8-103) T-cell leukemia/lymphoma 1B, 3 [Mus musculus]
+PPRFLVCTRDDIYEDENGRQWVVAKVETSRSpygsrietcITVHLQHMTTIPQEPTPQQPINNNSLPTMWRLESMNTYTGTDGT
+>gi|11415028|ref|NP_068801.1|:(2-106) T-cell lymphoma-1; T-cell lymphoma-1A [Homo sapiens]
+HPDRLWAWEKFVYLDEKQHAWLPLTIEikDRLQLRVLLRREDVVLGRPMTPTQIGPSLLPIMWQLYPDGRYRSSDSS
+```
 
 The sequence with name `>ss_dssp` contains the 8-state DSSP-determined
 secondary structure. `>aa_dssp` and `>aa_pred` contain the same residues
@@ -1915,16 +2001,18 @@ If you would like to create HMMs from alignments with a specified name
 which differ from the name of the first sequence, you can do so by
 adding name lines to your FASTA, A2M, or A3M alignment:
 
-    #PF02043 Bac_chlorC:  Bacteriochlorophyll C binding protein
-    >ss_pred
-    CCCCHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHCCCCCCCCCCCCCCCCCCCCCCCCCCCCHHHHHHHCC
-    >ss_conf
-    9863234658887677777750019999999998878886403445886666775655576678777660667633039
-    >CSMA_CHLAU/1-79
-    ATRGWFSESSAQVAQIGDIMFQGHWQWVSNALQATAAAVDNINRNAYPGVSRSGSGEGAFSSSPSNGFRPKRIRSRFNR
-    >CSMA_CHLPH/2-51
-    NGGGVFTDILAASGRIFEVMVEGHWATVGYLFDSLGKGVSRINQNAYGNM-----------------------------
-    ...
+```
+#PF02043 Bac_chlorC:  Bacteriochlorophyll C binding protein
+>ss_pred
+CCCCHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHCCCCCCCCCCCCCCCCCCCCCCCCCCCCHHHHHHHCC
+>ss_conf
+9863234658887677777750019999999998878886403445886666775655576678777660667633039
+>CSMA_CHLAU/1-79
+ATRGWFSESSAQVAQIGDIMFQGHWQWVSNALQATAAAVDNINRNAYPGVSRSGSGEGAFSSSPSNGFRPKRIRSRFNR
+>CSMA_CHLPH/2-51
+NGGGVFTDILAASGRIFEVMVEGHWATVGYLFDSLGKGVSRINQNAYGNM-----------------------------
+...
+```
 
 When creating an HMM from an A3M file with hhmake, the first word of the
 name line is used as the name and file name of the HMM (PF02043 in this
@@ -1943,7 +2031,7 @@ adds more pseudocounts than HHsearch/HHblits that we cannot remove
 anymore. *We therefore strongly advise against using models from HMMER
 with HHsuite.* We recommend to get the original MSA files and generate
 hhm-formatted models using `hhmake`, as described in subsection
-[3.3](#msa_hhblits).
+[Generating a multiple sequence alignment using HHblits](#generating-a-multiple-sequence-alignment-using-hhblits).
 
 If you absolutely need to use HMMER format, you can convert it to hhm
 format with `hhmake`:
@@ -1957,65 +2045,66 @@ You may add predicted secondary structure to the hmm file with
 `addss.pl` as for hhm format.
 
 HHsearch/HHblits uses a format HMM that is unchanged since HHsearch
-version 1.5. This is the example of an HHM model file produced by
-HHmake:
+version 1.5. This is the example of an HHM model file produced by HHmake:
 
-    HHsearch 1.5
-    NAME  d1mvfd_ b.129.1.1 (D:) MazE {Escherichia coli}
-    FAM   b.129.1.1
-    FILE  d1mvfd_
-    COM   hhmake1 -i d1mvfd_.a3m -o test.hhm 
-    DATE  Wed May 14 10:41:06 2011
-    LENG  44 match states, 44 columns in multiple alignment
-    FILT  32 out of 35 sequences passed filter (-id 90 -cov 0 -qid 0 -qsc -20.00 -diff 100)
-    NEFF  4.0 
-    SEQ
-    >ss_dssp
-    CBCEEETTEEEEECCHHHHHHTTCCTTCBEEEEEETTEEEEEEC
-    >ss_pred
-    CCCCCCCCCCCCCCHHHHHHHHCCCCCCEEEEEEECCEEEEEEC
-    >ss_conf
-    93233467666600578899808998986889874993798739
-    >Consensus
-    sxIxKWGNSxAvRlPaxlxxxlxlxxgdxixxxxxxxxivlxPv
-    >d1mvfd_ b.129.1.1 (D:) MazE {Escherichia coli}
-    SSVKRWGNSPAVRIPATLMQALNLNIDDEVKIDLVDGKLIIEPV
-    >gi|10176344|dbj|BAB07439.1|:(1-43) suppressor of ppGpp-regulated growth inhibitor [Bacillus halodurans]
-    TTIQKWGNSLAVRIPNHYAKHINVTQGSEIELSLgSDQTIILKP-
-    >gi|50120611|ref|YP_049778.1|:(3-43) suppressor of growth inhibitory protein ChpA [Erwinia carotovora]
-    -TVKKWGNSPAIRLSSSVMQAFDMTFNDSFDMEIRETEIALIP-
-    >gi|44064461|gb|EAG93225.1|:(2-42) unknown [environmental sequence]
-    -SVVKWGSYLAVRLPAELVLELGLKEGDEIDLVKDDGPVRVR--
-    >gi|31442758|gb|AAP55635.1|:(1-44) PemI-like protein [Pediococcus acidilactici]
-    TRLAKWGNSKAARIPSQIIKQLKLDDNQDMTITIENGSIVLTPI
-    >gi|44419085|gb|EAJ13619.1|:(3-43) unknown [environmental sequence]
-    SAIQKWGNSAAVRLPAVLLEQIDASVGSSLNADVRPDGVLLSP-
-    >gi|24376549|gb|AAN57947.1|:(3-44) putative cell growth regulatory protein [Streptococcus mutans UA159]
-    SAINKWGNSSAIRLPKQLVQELQLQTNDVLDYKVSGNKIILEKV
-    >gi|11344928|gb|AAG34554.1|:(1-44) MazE [Photobacterium profundum]
-    TQIRKIGNSLGSIIPATFIRQLELAEGAEIDVKTVDGKIVIEPI
-    >gi|45681193|ref|ZP_00192636.1|:(2-44) COG2336: Growth regulator [Mesorhizobium sp. BNC1]
-    -TIRKIGNSEGVILPKELLDRHNLKTGDALAIVEEGSDLVLKPV
-    #
-    NULL  3706 5728 4211 4064 4839 3729 4763 4308 4069  3323  5509 4640 4464 4937 4285 4423 3815 3783 6325 4665
-    HMM   A    C    D    E    F    G    H    I    K     L     M    N    P    Q    R    S    T    V    W    Y
-          M->M M->I M->D I->M I->I D->M D->D Neff NeffI NeffD
-          0    *    *    0    *    0    *    *    *     *
-    S 1   *    *    *    *    *    *    *    *    *     *     *    *    *    *    *    1012 988  *    *    *   1
-          0    *    *    *    *    *    *    2817 0     0
-    
-    S 2   2307 *    *    *    *    *    *    *    *     *     *    *    *    3178 3009 2179 1546 *    *    *   2
-          0    *    *    *    *    *    *    3447 0     0
-    
-    V 3   *    *    *    *    *    *    *    917  *     3009  *    *    *    *    *    *    *    1530 *    *   3
-          0    *    *    *    *    *    *    3447 0     0
-      .
-      .
-      .
-    V 44  *    *    *    *    *    *    *    1309 *     *     *    *    *    *    *    *    *    745  *    *   44
-          0    *    *    0    *    *    *    2533 0     0
-    
-    //
+```
+HHsearch 1.5
+NAME  d1mvfd_ b.129.1.1 (D:) MazE {Escherichia coli}
+FAM   b.129.1.1
+FILE  d1mvfd_
+COM   hhmake1 -i d1mvfd_.a3m -o test.hhm 
+DATE  Wed May 14 10:41:06 2011
+LENG  44 match states, 44 columns in multiple alignment
+FILT  32 out of 35 sequences passed filter (-id 90 -cov 0 -qid 0 -qsc -20.00 -diff 100)
+NEFF  4.0 
+SEQ
+>ss_dssp
+CBCEEETTEEEEECCHHHHHHTTCCTTCBEEEEEETTEEEEEEC
+>ss_pred
+CCCCCCCCCCCCCCHHHHHHHHCCCCCCEEEEEEECCEEEEEEC
+>ss_conf
+93233467666600578899808998986889874993798739
+>Consensus
+sxIxKWGNSxAvRlPaxlxxxlxlxxgdxixxxxxxxxivlxPv
+>d1mvfd_ b.129.1.1 (D:) MazE {Escherichia coli}
+SSVKRWGNSPAVRIPATLMQALNLNIDDEVKIDLVDGKLIIEPV
+>gi|10176344|dbj|BAB07439.1|:(1-43) suppressor of ppGpp-regulated growth inhibitor [Bacillus halodurans]
+TTIQKWGNSLAVRIPNHYAKHINVTQGSEIELSLgSDQTIILKP-
+>gi|50120611|ref|YP_049778.1|:(3-43) suppressor of growth inhibitory protein ChpA [Erwinia carotovora]
+-TVKKWGNSPAIRLSSSVMQAFDMTFNDSFDMEIRETEIALIP-
+>gi|44064461|gb|EAG93225.1|:(2-42) unknown [environmental sequence]
+-SVVKWGSYLAVRLPAELVLELGLKEGDEIDLVKDDGPVRVR--
+>gi|31442758|gb|AAP55635.1|:(1-44) PemI-like protein [Pediococcus acidilactici]
+TRLAKWGNSKAARIPSQIIKQLKLDDNQDMTITIENGSIVLTPI
+>gi|44419085|gb|EAJ13619.1|:(3-43) unknown [environmental sequence]
+SAIQKWGNSAAVRLPAVLLEQIDASVGSSLNADVRPDGVLLSP-
+>gi|24376549|gb|AAN57947.1|:(3-44) putative cell growth regulatory protein [Streptococcus mutans UA159]
+SAINKWGNSSAIRLPKQLVQELQLQTNDVLDYKVSGNKIILEKV
+>gi|11344928|gb|AAG34554.1|:(1-44) MazE [Photobacterium profundum]
+TQIRKIGNSLGSIIPATFIRQLELAEGAEIDVKTVDGKIVIEPI
+>gi|45681193|ref|ZP_00192636.1|:(2-44) COG2336: Growth regulator [Mesorhizobium sp. BNC1]
+-TIRKIGNSEGVILPKELLDRHNLKTGDALAIVEEGSDLVLKPV
+#
+NULL  3706 5728 4211 4064 4839 3729 4763 4308 4069  3323  5509 4640 4464 4937 4285 4423 3815 3783 6325 4665
+HMM   A    C    D    E    F    G    H    I    K     L     M    N    P    Q    R    S    T    V    W    Y
+      M->M M->I M->D I->M I->I D->M D->D Neff NeffI NeffD
+      0    *    *    0    *    0    *    *    *     *
+S 1   *    *    *    *    *    *    *    *    *     *     *    *    *    *    *    1012 988  *    *    *   1
+      0    *    *    *    *    *    *    2817 0     0
+
+S 2   2307 *    *    *    *    *    *    *    *     *     *    *    *    3178 3009 2179 1546 *    *    *   2
+      0    *    *    *    *    *    *    3447 0     0
+
+V 3   *    *    *    *    *    *    *    917  *     3009  *    *    *    *    *    *    *    1530 *    *   3
+      0    *    *    *    *    *    *    3447 0     0
+  .
+  .
+  .
+V 44  *    *    *    *    *    *    *    1309 *     *     *    *    *    *    *    *    *    745  *    *   44
+      0    *    *    0    *    *    *    2533 0     0
+
+//
+```
 
 The first line (`HHsearch 1.5`) gives the format version, which
 corresponds to the HHsearch version for which this format was first
@@ -2050,9 +2139,11 @@ The next line specifies the null model frequencies, which are extracted
 from the selected substitution matrix used to add pseudocounts. Each of
 the positive integers is equal to 1000 times the negative logarithm of
 the amino acid frequency (which is between 0 and 1):
+
 ```
 -1000 * log_2(frequency)
 ```
+
 After the two annotation lines that specify
 the order of columns for the emission and transition probabilities that
 follow, there is a line which is not currently read by HHsearch and that
@@ -2063,13 +2154,11 @@ The last block contains two lines for each column of the HMM. The first
 line starts with the amino acid in the master sequence at that column in
 the HMM and the column number. Following are 20 positive integers
 representing the match state amino acid emission frequencies (see
-eq. [transformation](#transformation)). Asterisks `*` stand for a
+equation above). Asterisks `*` stand for a
 frequency of 0 (which would otherwise be represented by 99999). Please
 note that, unlike in HMMER format, *the emission frequencies do not
 contain pseudo-counts* in the HHsearch model format. The second line
-contains the seven transition frequencies
-(eq. [transformation](#transformation)) coded as in
-eq. [transformation](#transformation). The three local diversities,
+contains the seven transition frequencies coded as above. The three local diversities,
 `Neff_M`, `Neff_I`, and `Neff_D` are given in units of 0.001 (see next
 paragraph). The end of the model is indicated by a line containing only
 `//`.
@@ -2761,8 +2850,7 @@ Options:
 
 ## cif2fasta.py – Create a fasta file from cif files
 
-An example of the usage of `cif2fasta.py` is provided in Section
-[3.5](#building_dbs).
+An example of the usage of `cif2fasta.py` is provided in [Building customized databases](#building-customized-databases).
 
     Usage: cif2fasta.py -i cif_folder -o *.fasta -c num_cores -v
     
@@ -2781,8 +2869,7 @@ An example of the usage of `cif2fasta.py` is provided in Section
 
 ## pdbfilter.py – Filter sequences from the PDB (requires MMseqs2)
 
-An example of the usage of `pdbfilter.py` is provided in Section
-[3.5](#building_dbs). Note that the annotations file which is required
+An example of the usage of `pdbfilter.py` is provided in [Building customized databases](#building-customized-databases). Note that the annotations file which is required
 to select the proper PDB is created by `cif2fasta.py` using the -p
     flag.
 
@@ -2851,18 +2938,14 @@ code is shown below:
 
 # Contributors and Contact
 
-* Johannes Söding: main code base incl. perl scripts up to version 2.0,
-debugging, documentation. Contact at soeding@mpibpc.mpg.de
-* Markus Meier: uniprot-1it database and associated hhblits code, code
-refactoring, tests and benchmarks  
+* Johannes Söding: main code base incl. perl scripts up to version 2.0, debugging, documentation. Contact at **soeding@mpibpc.mpg.de**
+* Markus Meier: uniprot-1it database and associated hhblits code, code refactoring, tests and benchmarks  
 * Martin Steinegger: Fast SIMD HMM-HMM Viterbi code and various speed-ups  
 * Michael Remmert: early HHblits version  
 * Andy Hauser: ffindex, speed/memory optimization  
-* Christof Angermüller: context-specific pseudocounts, speed
-optimizations  
+* Christof Angermüller: context-specific pseudocounts, speed optimizations  
 * Armin Meier: HHblits column state alphabets, tests and benchmarks  
-* Andreas Biegert: HHblits column state alphabet cs219, context-specific
-pseudocounts  
+* Andreas Biegert: HHblits column state alphabet cs219, context-specific pseudocounts  
 
 # Acknowledgments
 We thank the many users of HHsuite who sent bug reports or gave critical
