@@ -445,25 +445,25 @@ read, caching is inefficient for these.
 
 ## Overview of programs
 
-- **hhblits**: Iteratively search an HHsuite database with a query sequence or MSA
+- **hhblits**: Iteratively) search an HHsuite database with a query sequence or MSA
 - **hhsearch**: Search an HHsuite database with a query MSA or HMM
 - **hhmake**: Build an HMM from an input MSA 
 - **hhfilter**: Filter an MSA by max sequence identity, coverage, and other criteria
 - **hhalign**: Calculate pairwise alignments etc. for two HMMs/MSAs
 - **hhconsensus**: Calculate the consensus sequence for an A3M/FASTA input file
-- **reformat.pl: Reformat one or many MSAs
-- **addss.pl: Add PSIPRED predicted secondary structure to an MSA or HHM file
-- **hhmakemodel.pl: Generate MSAs or coarse 3D models from HHsearch or HHblits results   
-- **hhmakemodel.py: Generates coarse 3D models from HHsearch or HHblits results and modifies cif files such that they are compatible with MODELLER
-- **hhsuitedb.py: Build HHsuite database with prefiltering, packed MSA/HMM, and index files
-- **splitfasta.pl: Split a multiple-sequence FASTA file into multiple single-sequence files
-- **renumberpdb.pl: Generate PDB file with indices renumbered to match input sequence indices
-- **HHPaths.pm: Configuration file with paths to the PDB, BLAST, PSIPRED etc.
-- **mergeali.pl: Merge MSAs in A3M format according to an MSA of their seed sequences
-- **pdb2fasta.pl: Generate FASTA sequence file from SEQRES records of globbed pdb files
-- **cif2fasta.py: Generate a FASTA sequence from the pdbx_seq_one_letter_code entry   of the entity_poly of globbed cif files
-- **pdbfilter.pl: Generate representative set of PDB/SCOP sequences from pdb2fasta.pl output
-- **pdbfilter.py: Generate representative set of PDB/SCOP sequences from cif2fasta.py output
+- **reformat.pl**: Reformat one or many MSAs
+- **addss.pl**: Add PSIPRED predicted secondary structure to an MSA or HHM file
+- **hhmakemodel.pl**: Generate MSAs or coarse 3D models from HHsearch or HHblits results   
+- **hhmakemodel.py**: Generates coarse 3D models from HHsearch or HHblits results and modifies cif files such that they are compatible with MODELLER
+- **hhsuitedb.py**: Build HHsuite database with prefiltering, packed MSA/HMM, and index files
+- **splitfasta.pl**: Split a multiple-sequence FASTA file into multiple single-sequence files
+- **renumberpdb.pl**: Generate PDB file with indices renumbered to match input sequence indices
+- **HHPaths.pm**: Configuration file with paths to the PDB, BLAST, PSIPRED etc.
+- **mergeali.pl**: Merge MSAs in A3M format according to an MSA of their seed sequences
+- **pdb2fasta.pl**: Generate FASTA sequence file from SEQRES records of globbed pdb files
+- **cif2fasta.py**: Generate a FASTA sequence from the pdbx_seq_one_letter_code entry   of the entity_poly of globbed cif files
+- **pdbfilter.pl**: Generate representative set of PDB/SCOP sequences from pdb2fasta.pl output
+- **pdbfilter.py**: Generate representative set of PDB/SCOP sequences from cif2fasta.py output
 
 Call a program without arguments or with `-h` option to get more detailed explanations.
 
