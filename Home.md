@@ -50,7 +50,6 @@ Table of Contents
          * [Support for SSE2 instruction set](#support-for-sse2-instruction-set)
       * [Installation from source code](#installation-from-source-code)
       * [Package installation](#package-installation)
-         * [Installation under 64-bit Linux with the Red Hat package manager RPM](#installation-under-64-bit-linux-with-the-red-hat-package-manager-rpm)
       * [HH-suite databases](#hh-suite-databases)
       * [Running HHblits efficiently on a computer cluster](#running-hhblits-efficiently-on-a-computer-cluster)
    * [Brief tutorial to HHsuite tools](#brief-tutorial-to-hhsuite-tools)
@@ -240,7 +239,7 @@ placed in RAM disk or on a local solid state drive (SSD). See section
 
 ### Support for SSE2 instruction set
 
-HHblits requires a CPU supporting at least the SSE2 [Streaming SIMD Extensions 2](https://en.wikipedia.org/wiki/SSE2) instruction set.
+HHblits requires a CPU supporting at least the SSE2 ([Streaming SIMD Extensions 2](https://en.wikipedia.org/wiki/SSE2)) instruction set.
 Every 64-bit CPU also supports SSE2. By default, the HH-suite binaries are compiled using the most recent supported instruction set on the computer used for compiling.
 
 However, you may limit the used instruction set to SSE2 with the cmake
@@ -289,44 +288,6 @@ shell is started:
 export HHLIB="/usr/local/hh-suite"
 PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
 ```
-
-## Package installation
-
-### Installation under 64-bit Linux with the Red Hat package manager RPM
-
-If you use a RPM based distribution like Scientific Linux (SL), Red Hat
-Enterprise Linux (RHEL) or CentOS we provide precompiled x86\_64
-packages:
-
-Download and install:  
-
-```
-cd <path> # wherever you want to install HHsuite
-wget https://github.com/soedinglab/hh-suite/releases/.../hhsuite-3.0-beta.1-Linux.rpm
-rpm -hvU hhsuite-3.0-beta.1-Linux.rpm
-```
-
-Set paths: To allow the HHsuite perl scripts to find the binaries, set
-the HHLIB variable to your hh directory and put the location of your
-HHsuite binaries and scripts into your search path:  
-
-```
-export HHLIB="<path>/hhsuite-<version>"
-export PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
-```
-
-To avoid typing these commands every time you open a new shell, you may
-add the following lines to the `.bashrc`, `.kshrc`, `.cshrc` or
-equivalent file in your home directory that is executed every time a
-shell is started:
-
-```
-export HHLIB="<path>/hhsuite-<version>"
-PATH="$PATH:$HHLIB/bin:$HHLIB/scripts"
-```
-
-The last line defines a default database for hhblits.
-
 ## HH-suite databases
 
 The following HH-suite databases, which can be searched by HHblits and HHsearch, can be downloaded at:
