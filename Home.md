@@ -453,12 +453,10 @@ and the pairwise query-template alignments are written to the output
 file, `data/query.hhr`. The `hhr` result file format was designed to be
 human readable and easily parsable.
 
-The `-cpu 4` option tells HHsearch to start four openMP threads for
+The `-cpu 4` option tells HHsearch to start four OpenMP threads for
 searching and realignment. This will typically results in almost
 fourfold faster execution on computers with four or more cores. Since
-the management of the threads costs negligible overhead, this option
-could be given by default through an alias definition of hhsearch and
-hhblits (see section [2.1](#installation)).
+the management of the threads costs negligible overhead.
 
 ![Benchmark of HHsearch and HHblits on a SCOP20 dataset.](hhblits-hhsearch.png)
 
