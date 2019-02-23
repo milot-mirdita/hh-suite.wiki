@@ -5,7 +5,7 @@
 
 **Summary**
 
-The HHsuite is an open-source software package for sensitive protein
+The HH-suite is an open-source software package for sensitive protein
 sequence searching based on the pairwise alignment of hidden Markov
 models (HMMs). It contains HHsearch [1] and HHblits [2] among other
 programs and utilities. HHsearch takes as input a multiple sequence
@@ -118,7 +118,7 @@ Table of Contents
 
 # Introduction
 
-The HHsuite is an open-source software package for highly sensitive
+The HH-suite is an open-source software package for highly sensitive
 sequence searching and sequence alignment. Its two most important
 programs are HHsearch and HHblits. Both are based on the pairwise
 comparison of *profile hidden Markov models* (HMMs).
@@ -143,7 +143,7 @@ than methods based on pairwise sequence comparison or profile-sequence
 comparison.
 
 HHblits can build high-quality multiple sequence alignments (MSAs)
-starting from a single sequence or from an MSA. Compared to PSI-BLAST ,
+starting from a single sequence or from an MSA. Compared to PSI-BLAST,
 HHblits is faster, finds up to two times more homologous proteins and
 produces more accurate alignments. It uses an iterative search strategy,
 adding sequences from significantly similar database HMMs from a
@@ -164,7 +164,7 @@ marginally in comparison to HHsearch.
 
 By generating highly accurate and diverse MSAs, HHblits can improve
 almost all downstream sequence analysis methods, such as the prediction
-of secondary and tertiary structure , of membrane helices, functionally
+of secondary and tertiary structure, of membrane helices, functionally
 conserved residues, binding pockets, protein interaction interfaces, or
 short linear motifs. The accuracy of all these methods depends
 critically on the accuracy and the diversity of the underlying MSAs, as
@@ -186,7 +186,7 @@ the functions of domains in proteins by finding similarities to domains
 in the pdb70, Pfam or other databases.
 
 In addition to the command line package described here, the interactive
-[web server](http://hhpred.tuebingen.mpg.de) runs HHsearch and
+[web server](https://toolkit.tuebingen.mpg.de) runs HHsearch and
 HHblits. It offers extended functionality, such as Jalview applets for
 checking query and template alignments, histogram views of alignments,
 and building 3D models with MODELLER.
@@ -848,9 +848,11 @@ ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas>
 
 Now, to build an MSA with HHblits for each sequence in `<db>_fas.ff{data,index}`, run  
 
-    $ mpirun -np <number_threads> ffindex_apply_mpi <db>_fas.ff{data,index} \\
-        -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- 
-        hhblits -d <path_to/uniclust30> -i stdin -oa3m stdout -n 2 -cpu 1 -v 0
+```
+mpirun -np <number_threads> ffindex_apply_mpi <db>_fas.ff{data,index} \
+  -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- \
+    hhblits -d <path_to/uniclust30> -i stdin -oa3m stdout -n 2 -cpu 1 -v 0
+```
 
 The MSAs are written to the ffindex `<db>_a3m_wo_ss.ff{data,index}`. To
 be sure that everything went smoothly, check that the number of lines in
@@ -869,40 +871,46 @@ database MSAs cannot be resolved.
 Now, add PSIPRED-predicted secondary structure and if possible DSSP
 secondary structure annotation to all MSAs:
 
-    $ mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m_wo_ss.ff{data,index} \\
-        -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
-    $ rm <db>_a3m_wo_ss_a3m.ff{data,index}
+❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step.
 
+```
+mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m_wo_ss.ff{data,index} \
+    -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
+rm <db>_a3m_wo_ss_a3m.ff{data,index}
+```
 We also need to generate an HHM file for each MSA file:
 
-    $ mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m.ff{data,index} \\
-        -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
+```
+mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m.ff{data,index} \\
+    -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
+```
 
 In order to build the ffindex containing the column state sequences for
-prefiltering for each a3m we
-    run:
+prefiltering for each a3m we run:
 
-    $ OMP_NUM_THREADS=<number_threads> cstranslate -A ${HHLIB}/data/cs219.lib \\
-        -D ${HHLIB}/data/context_data.lib -x 0.3 -c 4 -f -i <db>_a3m \\
-        -o <db>_cs219 -I a3m -b
-    $ ffindex_build -as <db>_cs219.ff{data,index}
+```
+mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -b -I a3m \
+    -i <db>_a3m -o <db>_cs219 
+```
 
 Next we want to optimize the hmm and a3m ffindices. For this purpose we
 sort the files in the data files according to the number of columns in
 the MSAs. The number of columns can be retrieved in the third row of
 `<db>_cs219.ffindex`.
 
-    $ sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
+```
+sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
     
-    $ ffindex_order sorting.dat <db>_hhm.ff{data,index} <db>_hhm_ordered.ff{data,index}
-    $ mv <db>_hhm_ordered.ffindex <db>_hhm.ffindex
-    $ mv <db>_hhm_ordered.ffdata <db>_hhm.ffdata
+ffindex_order sorting.dat <db>_hhm.ff{data,index} <db>_hhm_ordered.ff{data,index}
+mv <db>_hhm_ordered.ffindex <db>_hhm.ffindex
+mv <db>_hhm_ordered.ffdata <db>_hhm.ffdata
     
-    $ ffindex_order sorting.dat <db>_a3m.ff{data,index} <db>_a3m_ordered.ff{data,index}
-    $ mv <db>_a3m_ordered.ffindex <db>_a3m.ffindex
-    $ mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
+ffindex_order sorting.dat <db>_a3m.ff{data,index} <db>_a3m_ordered.ff{data,index}
+mv <db>_a3m_ordered.ffindex <db>_a3m.ffindex
+mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
+```
 
-As with all perl/python scripts and binaries in the HHsuite, a list of
+As with all perl/python scripts and binaries in the HH-suite, a list of
 additional options can be retrieved by calling the scripts without
 parameters.
 
