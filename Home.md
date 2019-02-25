@@ -297,10 +297,12 @@ The following HH-suite databases, which can be searched by HHblits and HHsearch,
 http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
 ```
 
- * [Uniclust30](https://uniclust.mmseqs.com): Based on UniProt KB, clustered to 30% seq. identity
- * PDB70: Representatives from PDB (70% max. sequence identity), updated weekly
- * scop70: Representatives from SCOP (70% max. sequence identity)
- * [Pfam A](https://pfam.xfam.org): Protein Family database
+ * [Uniclust30](https://uniclust.mmseqs.com): Based on UniProt KB, clustered to 30% seq. identity [:octocat:](https://github.com/soedinglab/uniclust-pipeline)
+ * PDB70: Representatives from PDB (70% max. sequence identity), updated weekly [:octocat:](https://github.com/soedinglab/hhdatabase_cif70)
+ * scop70: Representatives from SCOP (70% max. sequence identity) [:octocat:](https://github.com/soedinglab/hhdatabase_scop)
+ * [Pfam A](https://pfam.xfam.org): Protein Family database [:octocat:](https://github.com/soedinglab/hhdatabase_pfam)
+
+Click on the :octocat: link to go to the GitHub repository that generates the respective database.
 
 The databases consist of usually to following six files, which all start with the
 name of the database, followed by different extensions:
