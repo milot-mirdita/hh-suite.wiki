@@ -7,7 +7,7 @@
 
 The HH-suite is an open-source software package for sensitive protein
 sequence searching based on the pairwise alignment of hidden Markov
-models (HMMs). It contains HHsearch [1] and HHblits [2] among other
+models (HMMs). It contains HHsearch and HHblits among other
 programs and utilities. HHsearch takes as input a multiple sequence
 alignment (MSA) or profile HMM and searches a database of HMMs
 (e.g. PDB, Pfam, or InterPro) for homologous proteins. HHsearch is
@@ -28,15 +28,21 @@ the slow HMM-HMM comparison from tens of millions to a few thousands.
 
 **References:**
 
-[1] Remmert M, Biegert A, Hauser A, and Söding J (2011)
+- Steinegger M, Meier M, Mirdita M, Vöhringer H, Haunsberger S J, and Söding J (2019)
+HH-suite3 for fast remote homology detection and deep protein annotation, *bioRxiv*.
+
+- Mirdita M, von den Driesch L, Galiez C, Martin M J, Söding J, and Steinegger M (2016)
+Uniclust databases of clustered and deeply annotated protein sequences and alignments, *Nucleic Acids Res.*, **45**, D170–D176. [doi: 10.1093/nar/gkw1081](https://doi.org/10.1093/nar/gkw1081)
+
+- Remmert M, Biegert A, Hauser A, and Söding J (2011)
 HHblits: Lightning-fast iterative protein sequence searching by HMM-HMM alignment.
 *Nat. Methods* **9**, 173-175. [doi: 10.1038/nmeth.1818](https://doi.org/10.1038/nmeth.1818)
 
-[2] Angermüller C, Biegert A, Söding J (2014)
+- Angermüller C, Biegert A, Söding J (2014)
 Discriminative modelling of context-specific amino acid substitution probabilities.
 *Bioinformatics* **28** (24), 3240-3247. [doi: 10.1093/bioinformatics/bts622](https://doi.org/10.1093/bioinformatics/bts622)
 
-[3] Söding J (2005) 
+- Söding J (2005) 
 Protein homology detection by HMM-HMM comparison.
 *Bioinformatics* **21**, 951-960. [doi: 10.1093/bioinformatics/bti125](https://doi.org/10.1093/bioinformatics/bti125)
 
