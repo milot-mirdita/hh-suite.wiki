@@ -905,15 +905,15 @@ mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
 ## Example: Building a database from the PDB
 
 To make efficient sequence searches in the PDB we provide a precompiled
-PDB70 database containing PDB sequences clustered at 70 % sequence
+PDB70 database containing PDB sequences clustered at 70% sequence
 identity. However, to find a larger variety of PDB templates, larger
-databases with more redundancy are required. For this reason, the
-HHsuite provides tools to build a custom PDB database. In this tutorial,
-we describe the steps required to build a custom PDB database.
+databases with more redundancy might be required. In this tutorial,
+we outline the steps required to build a custom PDB database.
+See the [PDB70 GitHub](https://github.com/soedinglab/hhdatabase_cif70) repository for the actual scripts used to build this database.
 
 First, download the entire PDB database from
 [RSCB](http://www.rcsb.org/pdb/static.do?p=download/ftp/index.html) in
-cif file format (this is the successor of the pdb file format) by
+`cif` file format (this is the successor of the `pdb` file format) by
 executing
 
 ```
@@ -957,6 +957,8 @@ assignments for all sequences. Representative sequences are selected by
 identifying the ones having either the highest resolution
 `A`, the largest R-free value or the largest "completeness".
 
+We compute the completeness of a protein structure by dividing the number of residues that are found in the ATOM section by the total number of residues declared in the `pdbx_seq_one_letter_code` entry of the `entity_poly` table.
+
 ```
 python3 pdbfilter.py pdb100.fas pdbXX_clu.tsv pdb_filter.dat pdbXX.fas -i pdb70_to_include.dat -r pdb70_to_remove.dat
 ```
@@ -967,8 +969,6 @@ annotation file `pdb_filter.dat` which both were created by
 (`pdb70_clu.tsv`) as input and outputs the final `pdbXX.fas`. Use this
 fasta file to complete the creation of your database (see section
 [Building customized databases](#building-customized-databases)).
-
-We compute the completeness of a protein structure by dividing the number of residues that are found in the ATOM section by the total number of residues declared in the `pdbx_seq_one_letter_code` entry of the `entity_poly` table.
 
 ## Modifying or extending existing databases
 
@@ -984,7 +984,7 @@ ffindex_modify -s -u -f files.dat <db>_cs219.ffindex
 This deletes the file entries from the ffindex files, however the files
 are still in the ffdata file. This way HHblits and HHsuite won’t be able
 to use them. If you want to get rid of them in the ffdata file you may
-re-optimize the databases.
+rebuild the databases.
 
 ```
 ffindex_build -as <db>_cs219_ordered.ff{data,index} -i <db>_cs219.ffindex -d <db>_cs219.ffdata
@@ -2888,6 +2888,7 @@ code is shown below:
 # Contributors and Contact
 
 * Johannes Söding: main code base incl. perl scripts up to version 2.0, debugging, documentation. Contact at **soeding@mpibpc.mpg.de**
+* Milot Mirdita: Uniclust30 database and maintenance
 * Markus Meier: uniprot-1it database and associated hhblits code, code refactoring, tests and benchmarks  
 * Martin Steinegger: Fast SIMD HMM-HMM Viterbi code and various speed-ups  
 * Michael Remmert: early HHblits version  
