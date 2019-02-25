@@ -481,7 +481,7 @@ in `query.a3m`, type
 hhsearch -cpu 4 -i data/query.a3m -d databases/scop70_1.75 -o data/query.hhr
 ```
 
-The database `scop70_1.75` can be obtained from our [FTP](http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs).
+The database `scop70_1.75` can be obtained from our [download server](http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs).
 If the input file is an MSA or a single sequence, HHsearch calculates an
 HMM from it and then aligns this query HMM to all HMMs in the
 `scop70_1.75` database using the Viterbi algorithm. After the search,
@@ -832,6 +832,8 @@ organism. To build your own HHsuite database from a set of sequences,
 you first need to generate an MSA with predicted secondary structure for
 every sequence in the set.
 
+🗒 The following calls assume you have compiled the HH-suite with MPI support. You can substitute `hhblits_mpi` with `hhblits_omp`, `ffindex_apply_mpi` with `ffindex_apply` and `cstranslate_mpi` with `cstranslate -f` to use the OpenMP (single compute node) parallelization instead.
+
 First of all we split the concatenated fasta file to an ffindex with
 `ffindex_from_fasta`.
 
@@ -842,9 +844,7 @@ ffindex_from_fasta -s <db>_fas.ff{data,index} <db.fas>
 Now, to build an MSA with HHblits for each sequence in `<db>_fas.ff{data,index}`, run  
 
 ```
-mpirun -np <number_threads> ffindex_apply_mpi <db>_fas.ff{data,index} \
-  -i <db>_a3m_wo_ss.ffindex -d <db>_a3m_wo_ss.ffdata -- \
-    hhblits -d <path_to/uniclust30> -i stdin -oa3m stdout -n 2 -cpu 1 -v 0
+mpirun -np <number_threads> hhblits_mpi -i <db>_fas -d <path_to/uniclust30> -oa3m <db>_a3m_wo_ss -n 2 -cpu 1 -v 0
 ```
 
 The MSAs are written to the ffindex `<db>_a3m_wo_ss.ff{data,index}`. To
@@ -864,15 +864,14 @@ database MSAs cannot be resolved.
 Now, add PSIPRED-predicted secondary structure and if possible DSSP
 secondary structure annotation to all MSAs:
 
-❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step.
+❗️ While secondary structure scoring does improve homology detection a bit, this step is extremely time consuming and currently hard to set up due to hardcoded old versions of tools. We recommend to skip this step. Rename <db>_a3m_wo_ss.ff{data,index} to <db>_a3m.ff{data,index} instead.
 
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m_wo_ss.ff{data,index} \
     -i <db>_a3m.ffindex -d <db>_a3m.ffdata -- addss.pl -v 0 stdin stdout
 rm <db>_a3m_wo_ss_a3m.ff{data,index}
 ```
-We also need to generate an HHM file for each MSA file:
-
+We also need to generate an HHM model for each MSA:
 ```
 mpirun -np <number_threads> ffindex_apply_mpi <db>_a3m.ff{data,index} \\
     -i <db>_hhm.ffindex -d <db>_hhm.ffdata -- hhmake -i stdin -o stdout -v 0
@@ -882,14 +881,14 @@ In order to build the ffindex containing the column state sequences for
 prefiltering for each a3m we run:
 
 ```
-mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -b -I a3m \
-    -i <db>_a3m -o <db>_cs219 
+mpirun -np <number_threads> cstranslate_mpi -x 0.3 -c 4 -b -I a3m -i <db>_a3m -o <db>_cs219 
 ```
 
-Next we want to optimize the hmm and a3m ffindices. For this purpose we
+❗️ Be careful with the parameters. Leaving anything out, might result in a database that looks superficially correct, but will perform very badly.
+
+Next we want to reorder the entries in the `hmm` and `a3m` databases. For this purpose we
 sort the files in the data files according to the number of columns in
-the MSAs. The number of columns can be retrieved in the third row of
-`<db>_cs219.ffindex`.
+the MSAs (i.e. the sequence length of the consensus sequence). The number of columns can be retrieved in the third row of `<db>_cs219.ffindex`.
 
 ```
 sort -k3 -n <db>_cs219.ffindex | cut -f1 > sorting.dat
@@ -902,10 +901,6 @@ ffindex_order sorting.dat <db>_a3m.ff{data,index} <db>_a3m_ordered.ff{data,index
 mv <db>_a3m_ordered.ffindex <db>_a3m.ffindex
 mv <db>_a3m_ordered.ffdata <db>_a3m.ffdata
 ```
-
-As with all perl/python scripts and binaries in the HH-suite, a list of
-additional options can be retrieved by calling the scripts without
-parameters.
 
 ## Example: Building a database from the PDB
 
