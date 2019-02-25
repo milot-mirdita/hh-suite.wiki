@@ -157,8 +157,7 @@ KB into groups of similar sequences alignable over at least 80% of
 their length and down to ∼30% pairwise sequence identity. This
 database can be downloaded together with HHblits. HHblits uses the
 HMM-HMM alignment algorithms in HHsearch, but it employs a fast
-prefilter (based partly on code from Michael Farrar) that reduces the
-number of database HMMs for which to perform the slow HMM-HMM comparison
+prefilter that reduces the number of database HMMs for which to perform the slow HMM-HMM comparison
 from tens of millions to a few thousands. At the same time, the
 prefilter is sensitive enough to reduce the sensitivity of HHblits only
 marginally in comparison to HHsearch.
@@ -2862,29 +2861,6 @@ You should have received a copy of the GNU General Public License along
 with this program in the file `LICENSE`. If not, see
 <http://www.gnu.org/licenses/>.
 
-HH-suite contains in file `hhprefilter.cpp` code adapted from Michael
-Farrar (<http://sites.google.com/site/farrarmichael/smith-waterman>).
-) His code is marked in the file `hhprefilter.cpp`. The license of his
-code is shown below:
-
-    Copyright 2006, by Michael Farrar.  All rights reserved. The SWSSE2
-    program and documentation may not be sold or incorporated into a
-    commercial product, in whole or in part, without written consent of
-    Michael Farrar.
-    
-    For further information regarding permission for use or reproduction, 
-    please contact Michael Farrar at:
-    
-        farrar.michael@gmail.com
-    
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
-    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
-    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
-    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
-    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
-    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
-    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 # Contributors and Contact
 
 * Johannes Söding: main code base incl. perl scripts up to version 2.0, debugging, documentation. Contact at **soeding@mpibpc.mpg.de**
@@ -2904,5 +2880,16 @@ Lazlo Kajan, Stefan Möller and the Debian team for making the HHsuite
 software available as a Debian package. J.S. thanks Andrei Lupas for his
 invaluable support, encouragement, and feedback during the first five
 years of the work on HHsuite in his department.
+
+For many years, the HH-suite contained code adapted from Michael Farrar for its Smith-Waterman implementation. We want to express our posthumous gratitude to Michael Farrar for his code. The current Smith-Waterman implementation is based on the SSW library from Mengyao Zhao, for which we are very grateful.
+
+**Reference**:
+- Farrar M (2007).
+Striped Smith-Waterman speeds database searches six times over other SIMD implementations. *Bioinformatics* **23**, 156-161. [doi: 10.1093/bioinformatics/btl582](https://doi.org/10.1093/bioinformatics/btl582)
+
+- Zhao M, Lee W P, Garrison E P, Marth G T (2013).
+SSW Library: An SIMD Smith-Waterman C/C++ Library for Use in Genomic Applications. *PLOS One* **8**, e82138. [doi: 10.1371/journal.pone.0082138](https://doi.org/10.1371/journal.pone.0082138)
+
+
 
 Good luck with your work!
