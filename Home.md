@@ -302,7 +302,7 @@ http://wwwuser.gwdg.de/~compbiol/data/hhsuite/databases/hhsuite_dbs
  * scop70: Representatives from SCOP (70% max. sequence identity) [:octocat:](https://github.com/soedinglab/hhdatabase_scop)
  * [Pfam A](https://pfam.xfam.org): Protein Family database [:octocat:](https://github.com/soedinglab/hhdatabase_pfam)
 
-Click on the :octocat: link to go to the GitHub repository that generates the respective database.
+Click on the :octocat: links to go to the GitHub repository that contains the scripts to generate the respective database.
 
 The databases consist of usually to following six files, which all start with the
 name of the database, followed by different extensions:
