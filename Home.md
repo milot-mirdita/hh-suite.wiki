@@ -1,10 +1,6 @@
 # HH-suite3 for sensitive protein sequence searching based on HMM-HMM alignment
 ## User Guide
 
-© Johannes Söding, Markus Meier, Martin Steinegger, Milot Mirdita, Michael Remmert, Andreas Hauser, Christof Angermüller, Armin Meier and Andreas Biegert
-
-**Summary**
-
 The HH-suite is an open-source software package for sensitive protein
 sequence searching based on the pairwise alignment of hidden Markov
 models (HMMs). It contains HHsearch and HHblits among other
